@@ -35,6 +35,9 @@ const breakpoints = [
   ['desktop-lg', '1280px', '最多三欄'], ['wide', '1536px', '增加外側留白'],
 ]
 
+// A reference for the people building the site; it answers no search.
+useSeoMeta({ robots: 'noindex, follow' })
+
 usePageSeo({
   locale,
   path: '/design-system/',
