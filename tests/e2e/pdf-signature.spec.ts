@@ -461,6 +461,11 @@ test('雙語工具頁說明本機邊界與限制，並指向同一個工具', as
   await expect(page.locator('.tool-contract__body')).toContainText('不是憑證式數位簽章')
   await expect(page.locator('.tool-contract__body')).toContainText('不會驗證簽署人身分')
   await expect(page.getByRole('heading', { name: '這個工具怎麼處理你的內容' })).toBeVisible()
+  // The engine's licences ask for their notices to be served; no page links to the file.
+  const notices = await page.request.get('/third-party-notices.txt')
+  expect(notices.status()).toBe(200)
+  expect(notices.headers()['content-type']).toContain('text/plain')
+  expect(await notices.text()).toContain('Copyright 2024 Mozilla Foundation')
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://toolsliang.com/zh-tw/tools/pdf-signature/')
   await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveAttribute('href', 'https://toolsliang.com/en/tools/pdf-signature/')
 
