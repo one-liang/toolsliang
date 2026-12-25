@@ -196,37 +196,30 @@ onMounted(() => scrollToRow(currentYear, 'auto'))
 
 <style scoped>
 .roc-year { display: grid; gap: 16px; }
-.roc-year__directions { margin: 0; padding: 0; border: 0; }
-.roc-year__directions legend { margin-bottom: 8px; padding: 0; font-size: .86rem; font-weight: 700; }
 .roc-year__field { margin-top: 16px; }
-.roc-year__field :deep(.ui-input) { font-family: var(--font-mono); font-size: 1.25rem; font-variant-numeric: tabular-nums; }
-.roc-year__result { min-height: 0; margin-top: 16px; padding: 16px 20px; justify-content: flex-start; }
-.roc-year__result .result-panel__label { margin-bottom: 6px; }
-.roc-year__headline { font-variant-numeric: tabular-nums; }
-.roc-year__equation { margin-top: 4px; font-size: .92rem; font-weight: 700; font-variant-numeric: tabular-nums; }
-.roc-year__note { margin-top: 6px; color: var(--color-muted-foreground); font-size: .82rem; }
-.roc-year__pending { color: var(--color-muted-foreground); font-size: .9rem; }
-.roc-year__today { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--color-border-subtle); color: var(--color-muted-foreground); font-size: .82rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.roc-year__field :deep(.ui-input) { font-variant-numeric: tabular-nums; }
+.roc-year__result { min-height: 0; margin-top: 16px; }
+.roc-year__today { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--color-border-subtle); color: var(--color-muted-foreground); font-size: var(--font-size-sm); font-weight: 700; font-variant-numeric: tabular-nums; }
 
-.roc-year__table { display: flex; flex-direction: column; min-width: 0; padding: clamp(16px, 3vw, 24px); border: var(--rule) solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-surface); }
-.roc-year__table-title { margin: 0; font-size: clamp(1.05rem, 2.5vw, 1.25rem); line-height: 1.35; }
-.roc-year__table-range { margin: 6px 0 0; color: var(--color-muted-foreground); font-size: .82rem; }
-.roc-year__formula { margin: 8px 0 0; padding: 6px 10px; border-radius: var(--radius-sm); background: var(--color-surface-subtle); font-size: .84rem; font-weight: 700; }
-.roc-year__outside { margin: 8px 0 0; color: var(--color-muted-foreground); font-size: .82rem; font-weight: 700; }
+.roc-year__table { display: flex; flex-direction: column; min-width: 0; padding: var(--card-pad); border: var(--rule) solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-surface); }
+.roc-year__table-title { margin: 0; font-size: var(--font-size-xl); line-height: 1.35; letter-spacing: -.02em; }
+.roc-year__table-range { margin: 8px 0 0; color: var(--color-muted-foreground); font-size: var(--font-size-sm); }
+.roc-year__formula { align-self: flex-start; margin: 8px 0 0; }
+.roc-year__outside { margin: 8px 0 0; color: var(--color-muted-foreground); font-size: var(--font-size-sm); font-weight: 700; }
 /* The scroller is taken out of flow so the table never sets the section's
    height: beside the workspace it fills whatever the workspace is tall, and
    stacked on a phone it keeps the minimum below. */
 .roc-year__frame { position: relative; flex: 1 1 auto; min-height: 280px; margin-top: 12px; }
-.roc-year__scroll { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; border: var(--rule) solid var(--color-border); border-radius: var(--radius-md); }
+.roc-year__scroll { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; border: var(--rule) solid var(--color-border-subtle); border-radius: var(--radius-md); }
 .roc-year__scroll table { width: 100%; border-spacing: 0; font-variant-numeric: tabular-nums; }
-.roc-year__scroll thead th { position: sticky; z-index: 1; top: 0; background: var(--color-surface-subtle); font-size: .75rem; }
-.roc-year__scroll th, .roc-year__scroll td { width: 50%; padding: 6px 14px; border-bottom: 1px solid var(--color-border-subtle); text-align: left; }
+.roc-year__scroll thead th { position: sticky; z-index: 1; top: 0; background: var(--color-surface-subtle); font-size: var(--font-size-xs); }
+.roc-year__scroll th, .roc-year__scroll td { width: 50%; padding: 8px 14px; border-bottom: 1px solid var(--color-border-subtle); text-align: left; }
 .roc-year__scroll tbody th { font-weight: 700; }
 .roc-year__scroll tbody tr:last-child > * { border-bottom: 0; }
 .roc-year__cell-year { margin-right: 6px; }
 .roc-year__row--current > * { background: var(--color-surface-subtle); }
 .roc-year__row--match > * { background: var(--color-result-surface); }
-.roc-year__tag { display: inline-block; margin: 2px 6px 2px 0; padding: 0 8px; border: 1px solid var(--color-border); border-radius: var(--radius-full); font-size: .7rem; font-weight: 800; line-height: 1.6; vertical-align: middle; white-space: nowrap; }
+.roc-year__tag { display: inline-block; margin: 0 6px 0 0; padding: 0 8px; border: var(--rule-fine) solid var(--color-border); border-radius: var(--radius-full); font-size: var(--font-size-2xs); font-weight: 700; line-height: 1.6; vertical-align: middle; white-space: nowrap; }
 .roc-year__tag--current { background: var(--fill-time-calendar); border-color: var(--fill-ink); color: var(--fill-ink); }
 .roc-year__tag--match { background: var(--color-primary); border-color: var(--fill-ink); color: var(--fill-ink); }
 

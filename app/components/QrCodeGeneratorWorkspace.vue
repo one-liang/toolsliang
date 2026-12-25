@@ -286,7 +286,7 @@ function downloadSvg() {
 </template>
 
 <style scoped>
-.qr-code { display: grid; gap: 20px; grid-template-areas: "content" "preview" "colors" "trademark"; }
+.qr-code { display: grid; gap: 16px 24px; grid-template-areas: "content" "preview" "colors" "trademark"; }
 .qr-code__content { grid-area: content; display: grid; gap: 16px; min-width: 0; }
 /* On a phone the code sits beside its two download buttons, so both fit above
    the bottom navigation together with the field; the notes follow below. */
@@ -304,38 +304,37 @@ function downloadSvg() {
   background: var(--color-result-surface);
 }
 .qr-code__colors { grid-area: colors; }
-.qr-code__trademark { grid-area: trademark; margin: 0; color: var(--color-muted-foreground); font-size: .75rem; }
+.qr-code__trademark { grid-area: trademark; margin: 0; color: var(--color-muted-foreground); font-size: var(--font-size-xs); }
 
 .qr-code__group { margin: 0; padding: 0; border: 0; min-width: 0; }
-.qr-code__group legend { margin-bottom: 8px; padding: 0; font-size: .86rem; font-weight: 700; }
 .qr-code__textarea { min-height: 112px; padding-block: 10px; resize: vertical; line-height: 1.5; }
 .qr-code__password { display: flex; gap: 8px; }
 .qr-code__password :deep(.ui-input) { flex: 1 1 auto; min-width: 0; }
 .qr-code__password .ui-button { flex: 0 0 auto; }
 
 .qr-code__stage { grid-area: stage; display: grid; place-items: center; width: 100%; aspect-ratio: 1; }
-.qr-code__stage--empty { border: 2px dashed var(--color-border-subtle); border-radius: var(--radius-md); }
+.qr-code__stage--empty { border: var(--rule) dashed var(--color-border-subtle); border-radius: var(--radius-md); }
 .qr-code__image { display: block; width: 100%; height: 100%; }
 .qr-code__actions { grid-area: actions; display: flex; flex-direction: column; gap: 8px; }
-.qr-code__status { grid-area: status; margin: 12px 0 0; font-size: .86rem; font-weight: 700; }
+.qr-code__status { grid-area: status; margin: 12px 0 0; font-size: var(--font-size-md); font-weight: 700; }
 .qr-code__status:empty { display: none; }
-.qr-code__encoded { grid-area: encoded; display: flex; flex-direction: column; gap: 2px; margin: 8px 0 0; font-size: .78rem; }
+.qr-code__encoded { grid-area: encoded; display: flex; flex-direction: column; gap: 2px; margin: 8px 0 0; font-size: var(--font-size-sm); }
 .qr-code__encoded-label { color: var(--color-muted-foreground); }
 .qr-code__encoded-value { font-family: var(--font-mono); overflow-wrap: anywhere; }
 .qr-code__failed { grid-area: failed; }
 .qr-code__help { grid-area: help; }
-.qr-code__reminder { grid-area: reminder; margin: 10px 0 0; padding-top: 10px; border-top: 1px solid var(--color-border-subtle); font-size: .8rem; font-weight: 700; }
+.qr-code__reminder { grid-area: reminder; margin: 12px 0 0; padding-top: 12px; border-top: 1px solid var(--color-border-subtle); font-size: var(--font-size-sm); font-weight: 700; }
 
-.qr-code__swatches { display: flex; flex-wrap: wrap; gap: 12px; }
-.qr-code__swatch { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: .86rem; font-weight: 700; cursor: pointer; }
+.qr-code__swatches { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.qr-code__swatch { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: var(--font-size-md); font-weight: 700; cursor: pointer; }
 .qr-code__swatch input { width: 44px; height: 44px; flex: 0 0 44px; padding: 2px; border: var(--rule) solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-surface); cursor: pointer; }
 .qr-code__swatch input[aria-invalid="true"] { border-color: var(--color-destructive); }
 .qr-code__swatch input:focus-visible { outline: 3px solid var(--color-focus-ring); outline-offset: 2px; }
-.qr-code__hex { color: var(--color-muted-foreground); font-family: var(--font-mono); font-size: .78rem; font-weight: 400; }
+.qr-code__hex { color: var(--color-muted-foreground); font-family: var(--font-mono); font-size: var(--font-size-sm); font-weight: 400; }
 .qr-code__reset { margin-top: 12px; }
 
 @media (min-width: 768px) {
-  .qr-code { grid-template-columns: minmax(0, 1fr) minmax(220px, 280px); grid-template-areas: "content preview" "colors preview" "trademark trademark"; align-items: start; }
+  .qr-code { grid-template-columns: minmax(0, 1fr) minmax(220px, 280px); grid-template-areas: "content preview" "colors preview" "trademark trademark"; grid-template-rows: auto 1fr auto; align-items: start; }
   /* Beside the fields there is room for one centred column: code, then what to do with it. */
   .qr-code__preview { grid-template-columns: minmax(0, 1fr); grid-template-areas: "stage" "status" "encoded" "actions" "failed" "help" "reminder"; justify-items: center; text-align: center; }
   .qr-code__stage { width: min(220px, 100%); }

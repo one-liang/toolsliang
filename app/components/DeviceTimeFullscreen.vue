@@ -146,8 +146,8 @@ onBeforeUnmount(() => {
 .device-time-fullscreen:focus { outline: none; }
 .device-time-fullscreen__header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px 16px; }
 .device-time-fullscreen__label { min-width: 0; }
-.device-time-fullscreen__title { margin: 0; font-size: 1rem; font-weight: 800; line-height: 1.3; }
-.device-time-fullscreen__note { margin: 2px 0 0; color: var(--color-muted-foreground); font-size: .8rem; line-height: 1.4; }
+.device-time-fullscreen__title { margin: 0; font-size: var(--font-size-lg); font-weight: 800; line-height: 1.35; letter-spacing: -.02em; }
+.device-time-fullscreen__note { margin: 2px 0 0; color: var(--color-muted-foreground); font-size: var(--font-size-sm); line-height: 1.5; }
 .device-time-fullscreen__header > .ui-button { flex: none; }
 .device-time-fullscreen__reading {
   min-height: 0;

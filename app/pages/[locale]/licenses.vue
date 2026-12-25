@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { Scale } from '@lucide/vue'
 import {
   licenceName,
   openSourceComponents,
@@ -30,12 +29,9 @@ useSeoMeta({ robots: 'noindex, follow' })
 
 <template>
   <main id="main-content" class="workspace-page licences-page" tabindex="-1">
-    <header class="tool-heading tool-heading--with-icon">
-      <span class="tool-heading__icon"><Scale :size="26" aria-hidden="true" /></span>
-      <div>
-        <h1>{{ text.title }}</h1>
-        <p>{{ text.intro }}</p>
-      </div>
+    <header class="workspace-heading">
+      <h1>{{ text.title }}</h1>
+      <p>{{ text.intro }}</p>
     </header>
 
     <section

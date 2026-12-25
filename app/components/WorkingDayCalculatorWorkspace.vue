@@ -154,7 +154,7 @@ const caveats = computed(() => getWorkingDayCaveats(locale.value))
         </template>
         <span v-else class="working-day__pending">{{ pendingText }}</span>
       </div>
-      <p class="working-day__coverage">{{ text.coverageHint }}</p>
+      <p class="field-help">{{ text.coverageHint }}</p>
 
       <details v-if="breakdown" class="working-day__breakdown">
         <summary>{{ text.breakdownSummary }}</summary>
@@ -215,27 +215,19 @@ const caveats = computed(() => getWorkingDayCaveats(locale.value))
 </template>
 
 <style scoped>
-.working-day__modes { margin: 0; padding: 0; border: 0; }
-.working-day__modes legend { margin-bottom: 8px; padding: 0; font-size: .86rem; font-weight: 700; }
-/* Three short choices share one row, so a phone still sees the answer without scrolling. */
-.working-day__modes .choice-group { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-.working-day__modes .choice-option { justify-content: center; gap: 6px; padding: 8px 10px; white-space: nowrap; }
-.working-day__fields { display: grid; gap: 12px; margin-top: 16px; }
-.working-day__fields :deep(.ui-input) { font-family: var(--font-mono); font-size: 1.1rem; font-variant-numeric: tabular-nums; }
-.working-day__result { min-height: 0; margin-top: 16px; padding: 16px 20px; justify-content: flex-start; }
-.working-day__result .result-panel__label { margin-bottom: 6px; }
-.working-day__headline { font-variant-numeric: tabular-nums; }
-.working-day__roc { margin-top: 4px; font-size: .92rem; font-weight: 700; font-variant-numeric: tabular-nums; }
-.working-day__rule { margin-top: 6px; font-size: .86rem; font-variant-numeric: tabular-nums; }
-.working-day__note { margin-top: 6px; font-size: .84rem; font-weight: 700; }
-.working-day__refusal { font-size: .92rem; font-weight: 700; line-height: 1.6; }
-.working-day__pending { color: var(--color-muted-foreground); font-size: .9rem; }
-.working-day__coverage { margin: 8px 0 0; color: var(--color-muted-foreground); font-size: .82rem; font-weight: 700; }
-.working-day__breakdown { margin-top: 12px; font-size: .86rem; }
-.working-day__breakdown > summary { display: inline-flex; min-height: 44px; align-items: center; font-weight: 700; cursor: pointer; }
+/* On a phone the three choices share one row, so the answer still shows without scrolling.
+   Wording too long for a third of the row, as in English, moves to the next one. */
+@media (max-width: 767.98px) {
+  .working-day__modes .choice-option { gap: 6px; padding-inline: 10px; }
+}
+.working-day__fields { display: grid; gap: 16px 24px; margin-top: 16px; }
+.working-day__fields :deep(.ui-input) { font-variant-numeric: tabular-nums; }
+.working-day__result { min-height: 0; margin-top: 16px; }
+.working-day__refusal { font-weight: 700; }
+.working-day__breakdown { margin-top: 8px; font-size: var(--font-size-md); }
 .working-day__breakdown .calendar-detail__title { margin-top: 8px; }
 .working-day__list { display: grid; gap: 4px; margin: 0; padding-left: 20px; font-variant-numeric: tabular-nums; }
-.working-day__muted { margin: 6px 0 0; color: var(--color-muted-foreground); }
+.working-day__muted { margin: 8px 0 0; color: var(--color-muted-foreground); }
 .working-day__calendar-link { margin: 4px 0 0; overflow-wrap: anywhere; }
 .working-day__editions { display: grid; gap: 4px; margin: 0; padding-left: 20px; }
 

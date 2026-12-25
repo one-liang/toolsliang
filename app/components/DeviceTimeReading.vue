@@ -37,12 +37,12 @@ defineProps<{ reading: DeviceTimeReadingValue | null, locale: LocaleCode }>()
 
 <style scoped>
 .device-time__reading { font-variant-numeric: tabular-nums; }
-.device-time__date { margin-bottom: 8px; font-size: 1.125rem; }
+.device-time__date { margin-bottom: 4px; font-size: var(--font-size-lg); font-weight: 700; line-height: 1.35; }
 .device-time__clock { display: block; color: var(--color-foreground); font-family: var(--font-mono); font-size: var(--device-clock-font-size); font-weight: var(--device-clock-font-weight); line-height: var(--device-clock-line-height); }
 .device-time__period { font-family: var(--font-zh); font-size: .4em; }
 .device-time__period:first-child { margin-inline-end: .3em; }
-.device-time__zone { display: flex; flex-wrap: wrap; gap: 16px 32px; margin: 24px 0; }
-.device-time__zone dt { color: var(--color-muted-foreground); font-size: .875rem; }
-.device-time__zone dd { margin: 4px 0 0; overflow-wrap: anywhere; }
+.device-time__zone { display: flex; flex-wrap: wrap; gap: 12px 32px; margin: 16px 0; }
+.device-time__zone dt { color: var(--color-muted-foreground); font-size: var(--font-size-xs); font-weight: 800; }
+.device-time__zone dd { margin: 2px 0 0; overflow-wrap: anywhere; }
 .device-time__zone > div { min-width: 0; }
 </style>
