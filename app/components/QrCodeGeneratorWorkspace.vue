@@ -289,11 +289,12 @@ function downloadSvg() {
 .qr-code { display: grid; gap: 16px 24px; grid-template-areas: "content" "preview" "colors" "trademark"; }
 .qr-code__content { grid-area: content; display: grid; gap: 16px; min-width: 0; }
 /* On a phone the code sits beside its two download buttons, so both fit above
-   the bottom navigation together with the field; the notes follow below. */
+   the bottom navigation together with the field; the notes follow below. The
+   code takes the larger share of the row. */
 .qr-code__preview {
   grid-area: preview;
   display: grid;
-  grid-template-columns: 128px minmax(0, 1fr);
+  grid-template-columns: min(43vw, 240px) minmax(0, 1fr);
   grid-template-areas: "stage actions" "status status" "encoded encoded" "failed failed" "help help" "reminder reminder";
   column-gap: 16px;
   align-items: center;
@@ -321,6 +322,7 @@ function downloadSvg() {
 .qr-code__encoded { grid-area: encoded; display: flex; flex-direction: column; gap: 2px; margin: 8px 0 0; font-size: var(--font-size-sm); }
 .qr-code__encoded-label { color: var(--color-muted-foreground); }
 .qr-code__encoded-value { font-family: var(--font-mono); overflow-wrap: anywhere; }
+.qr-code__actions .ui-button { padding-inline: 12px; }
 .qr-code__failed { grid-area: failed; }
 .qr-code__help { grid-area: help; }
 .qr-code__reminder { grid-area: reminder; margin: 12px 0 0; padding-top: 12px; border-top: 1px solid var(--color-border-subtle); font-size: var(--font-size-sm); font-weight: 700; }
@@ -333,11 +335,19 @@ function downloadSvg() {
 .qr-code__hex { color: var(--color-muted-foreground); font-family: var(--font-mono); font-size: var(--font-size-sm); font-weight: 400; }
 .qr-code__reset { margin-top: 12px; }
 
+/* Too narrow for both side by side: the code takes the whole row, the buttons the next. */
+@media (max-width: 359px) {
+  .qr-code__preview { grid-template-columns: minmax(0, 1fr); grid-template-areas: "stage" "actions" "status" "encoded" "failed" "help" "reminder"; }
+  .qr-code__actions { margin-top: 12px; }
+}
+
 @media (min-width: 768px) {
-  .qr-code { grid-template-columns: minmax(0, 1fr) minmax(220px, 280px); grid-template-areas: "content preview" "colors preview" "trademark trademark"; grid-template-rows: auto 1fr auto; align-items: start; }
-  /* Beside the fields there is room for one centred column: code, then what to do with it. */
-  .qr-code__preview { grid-template-columns: minmax(0, 1fr); grid-template-areas: "stage" "status" "encoded" "actions" "failed" "help" "reminder"; justify-items: center; text-align: center; }
-  .qr-code__stage { width: min(220px, 100%); }
+  .qr-code { grid-template-columns: minmax(0, 1fr) clamp(280px, 38%, 360px); grid-template-areas: "content preview" "colors preview" "trademark trademark"; grid-template-rows: auto 1fr auto; align-items: start; }
+  /* Beside the fields there is room for one centred column. The code fills it, and
+     the buttons come before the written-out link so they stay on the first screen. */
+  .qr-code__preview { grid-template-columns: minmax(0, 1fr); grid-template-areas: "stage" "status" "actions" "failed" "encoded" "help" "reminder"; justify-items: center; text-align: center; }
   .qr-code__actions { flex-flow: row wrap; justify-content: center; margin-top: 12px; }
+  .qr-code__actions .ui-button { padding-inline: 18px; }
+  .qr-code__encoded { margin-top: 12px; }
 }
 </style>
