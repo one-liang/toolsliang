@@ -380,7 +380,7 @@ test('1366×768 與 1920×1080：寬版頁與標題、說明同寬，開啟 PDF 
   const workspace = page.locator('.tool-page__workspace')
   const heading = page.locator('.tool-heading')
   const sections = page.locator('.tool-contract').first()
-  // The page widens past a standard tool page's 980px, and the heading and the sections widen with it (#124).
+  // Every tool page shares one width, well past a 980px reading column, and the heading and the sections keep the same edges (#124).
   const edges = async () => Promise.all([workspace, heading, sections].map(async block => {
     const box = (await block.boundingBox())!
     return [Math.round(box.x), Math.round(box.x + box.width)]

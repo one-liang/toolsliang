@@ -19,7 +19,7 @@ export const productImageWorkbenchDefinition: PublishedToolDefinition = {
   capabilities: ['javascript', 'web-worker'],
   acceptedInput: { 'zh-tw': '一次一張或多張 JPEG、PNG、WebP 商品圖，最多 20 張、合計 200 MiB，另可加入背景、框版與 Logo；每張最多 25 MiB、2,400 萬像素、單邊 8,192 像素。不支援 HEIC／HEIF。', en: 'One or more JPEG, PNG, or WebP product photos, up to 20 and 200 MiB in all, plus an optional background, frame, and Logo; each up to 25 MiB, 24 megapixels, and 8,192 pixels per side. HEIC/HEIF is not supported.' },
   localProcessingStatement: { 'zh-tw': '商品圖、遮罩、框版、Logo、每一步的中間結果與輸出都留在這台裝置，不會上傳，也不會自動保存。', en: 'Product images, mattes, frames, Logos, every intermediate result, and the output stay on this device. Nothing is uploaded or saved automatically.' },
-  pagePresentation: { showHeadingIcon: false, showLocalProcessingStatement: true, workspace: 'wide' },
+  pagePresentation: { showHeadingIcon: false, showLocalProcessingStatement: true },
   seo: {
     contentKey: 'product-image-workbench',
     title: { 'zh-tw': '商品圖工作台：本機完成去背、套版與壓縮', en: 'Product Image Workbench: local cutout, layout, and compression' },

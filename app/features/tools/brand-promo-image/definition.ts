@@ -9,7 +9,7 @@ export const brandPromoImageDefinition: PublishedToolDefinition = {
   processingClass: 'worker', routeComponentKey: 'BrandPromoImageWorkspace', offlineMode: 'ready', capabilities: ['javascript', 'web-worker'],
   acceptedInput: { 'zh-tw': 'JPEG、PNG、WebP；每張最多 25 MiB、2,400 萬像素、單邊 8,192 像素；最多 12 個圖層，同一版面最多套用到 20 張商品圖。不支援 HEIC／HEIF。', en: 'JPEG, PNG, WebP; up to 25 MiB, 24 megapixels, 8,192 pixels per side per image; up to 12 layers, and one layout for up to 20 product photos. HEIC/HEIF is not supported.' },
   localProcessingStatement: { 'zh-tw': '圖片、背景、框版、Logo、圖層與輸出只留在這台裝置，不會上傳；關掉頁面後也不會保存。', en: 'Images, backgrounds, frames, Logos, layers, and output stay on this device and are never uploaded, and nothing is kept once you close the page.' },
-  pagePresentation: { showHeadingIcon: false, showLocalProcessingStatement: true, workspace: 'wide' },
+  pagePresentation: { showHeadingIcon: false, showLocalProcessingStatement: true },
   seo: {
     contentKey: 'brand-promo-image',
     title: { 'zh-tw': '品牌宣傳圖：本機組合背景、框版與 Logo', en: 'Brand Promo Image: local backgrounds, frames, and Logos' },
