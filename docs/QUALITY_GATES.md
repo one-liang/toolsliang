@@ -37,6 +37,8 @@ PDF 手寫簽名的輸出驗證同樣不在執行期或 CI 進行：`node script
 
 Service Worker 由 production build 產出到 `/sw.js`，`nuxt dev` 不註冊也不快取；離線與更新行為只能在 `npm run preview` 或 e2e 產出的 production build 上驗證。安裝圖示由 `node scripts/generate-app-icons.mjs` 從 Design System token 產生並提交到版本控制。
 
+分享圖（`public/share/`）由 `node scripts/generate-share-images.mjs` 從工具註冊表產生並提交到版本控制；新增工具、改工具名稱或改簡介後要重新產生，加上工具 slug 可只產生那幾張。圖上不放網站名稱，品牌改名時不必重做。`tests/share-image.test.ts` 會檢查每個已發布工具與語系都有圖，但看不出圖上的文字是否過期。
+
 瀏覽器失敗時，截圖、trace 與 HTML report 會寫入已忽略版本控制的 `artifacts/`。
 
 ## 自動檢查內容
