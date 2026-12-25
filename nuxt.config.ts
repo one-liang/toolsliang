@@ -3,7 +3,6 @@ import { join } from 'node:path'
 import { buildServiceWorker } from './scripts/build-service-worker.mjs'
 import { offlineRoutes, storageRoutes } from './app/features/pwa/cache-policy'
 import { manifestPaths } from './app/features/pwa/manifest'
-import { openSourceLicenceRoutes } from './app/features/shell/open-source-licences'
 import { themeBootstrapScript } from './app/features/shell/theme'
 import { getPublicPageRoutes, getPublicToolRoutes, getWithdrawnToolRedirects } from './app/features/tools/catalog'
 import { getCalendarYearRoutes } from './app/features/tools/taiwan-calendar/domain/year-pages'
@@ -57,7 +56,6 @@ export default defineNuxtConfig({
         ...getCalendarYearRoutes(),
         ...offlineRoutes(),
         ...storageRoutes(),
-        ...openSourceLicenceRoutes(),
         ...manifestPaths(),
         '/sitemap.xml',
         '/robots.txt',

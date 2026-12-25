@@ -14,7 +14,7 @@ export const imageBackgroundRemoverDefinition: PublishedToolDefinition = {
   capabilities: ['javascript', 'web-worker', 'wasm'],
   acceptedInput: { 'zh-tw': '一次一張或多張含人像的 JPEG、PNG、WebP，最多 20 張、合計 200 MiB；每張最多 25 MiB、2,400 萬像素、單邊 8,192 像素。不支援 HEIC／HEIF，也不處理商品或風景。', en: 'One or more JPEG, PNG, or WebP photos containing a person, up to 20 and 200 MiB in all; each up to 25 MiB, 24 megapixels, and 8,192 pixels per side. HEIC/HEIF is not supported, and products or scenery are out of scope.' },
   localProcessingStatement: { 'zh-tw': '模型在你的瀏覽器裡執行，圖片、遮罩與輸出不會傳送或自動保存。', en: 'The model runs inside your browser; images, mattes, and output are never sent or automatically saved.' },
-  pagePresentation: { showHeadingIcon: false, showLocalProcessingStatement: true, workspace: 'wide' },
+  pagePresentation: { showHeadingIcon: false, showLocalProcessingStatement: true },
   seo: {
     contentKey: 'image-background-remover',
     title: { 'zh-tw': '人像去背：照片去背景，下載透明 PNG，不用上傳', en: 'Portrait Background Remover: Transparent PNG, No Upload' },

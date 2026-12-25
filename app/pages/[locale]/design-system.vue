@@ -28,6 +28,10 @@ const fills = [
   ['fill-image-commerce', '圖片與商務素材'], ['fill-document', '文件與金額'], ['fill-time-calendar', '時間與行事曆'],
   ['fill-calculation', '計算工具'], ['fill-random-selection', '隨機抽選'],
 ]
+const typeRamp = [
+  ['2xs', '標籤、日曆小註'], ['xs', '名詞、表頭、結果標籤'], ['sm', '說明、描述、註解'], ['md', '欄位標籤、按鈕、選項、狀態'],
+  ['base', '內文、輸入框'], ['lg', '面板標題'], ['xl', '卡片標題'], ['2xl', '目錄分類標題'],
+]
 const spacing = [0, 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80]
 const breakpoints = [
   ['phone', '0', '單欄、底部導覽'], ['phone-lg', '480px', '增加 gutter'],
@@ -88,6 +92,12 @@ usePageSeo({
         <div class="type-heading">One page, one job done.</div>
         <p>繁體中文使用各平台的系統字型：Apple 裝置是 PingFang TC，Windows 是微軟正黑體，其他平台為 Noto Sans TC。English and numerals use the self-hosted Archivo variable font. 標題用 800 字重與收緊的字距。</p>
         <code>const content = 'stays on this device'</code>
+        <dl class="type-ramp">
+          <div v-for="step in typeRamp" :key="step[0]">
+            <dt>--font-size-{{ step[0] }}</dt>
+            <dd :style="{ fontSize: `var(--font-size-${step[0]})` }">{{ step[1] }}</dd>
+          </div>
+        </dl>
       </Card>
     </section>
 

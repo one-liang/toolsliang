@@ -10,14 +10,13 @@ import { promoErrors } from '@/features/tools/brand-promo-image/content'
 import { compressorErrors } from '@/features/tools/image-compressor/content'
 
 describe('商品圖工作台的目錄註冊', () => {
-  it('以穩定 slug 註冊雙語工具頁與寬版工作區', () => {
+  it('以穩定 slug 註冊雙語工具頁與工作區', () => {
     const tool = getTool('product-image-workbench') as PublishedToolDefinition
 
     expect(tool.routeComponentKey).toBe('ProductImageWorkbenchWorkspace')
     expect(resolveToolWorkspace('ProductImageWorkbenchWorkspace')).toBeDefined()
     expect(tool.name).toEqual({ 'zh-tw': '商品圖工作台', en: 'Product Image Workbench' })
     expect(tool.category).toBe('image-commerce')
-    expect(tool.pagePresentation.workspace).toBe('wide')
   })
 
   it('工作台本身離線可用，去背需要的檔案在勾選去背時才取得', () => {

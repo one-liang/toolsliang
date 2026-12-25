@@ -71,11 +71,23 @@ typography:
     fontWeight: 800
     lineHeight: 1.1
     letterSpacing: "-0.02em"
-  title-section:
+  title-category:
     fontFamily: '"Archivo Variable", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif'
-    fontSize: "clamp(1.2rem, 3vw, 1.55rem)"
+    fontSize: "1.375rem"
     fontWeight: 800
     lineHeight: 1.25
+    letterSpacing: "-0.02em"
+  title-section:
+    fontFamily: '"Archivo Variable", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif'
+    fontSize: "clamp(1.125rem, 2.5vw, 1.25rem)"
+    fontWeight: 800
+    lineHeight: 1.35
+    letterSpacing: "-0.02em"
+  title-panel:
+    fontFamily: '"Archivo Variable", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif'
+    fontSize: "1.125rem"
+    fontWeight: 800
+    lineHeight: 1.35
     letterSpacing: "-0.02em"
   body-lead:
     fontFamily: '"Archivo Variable", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif'
@@ -89,23 +101,28 @@ typography:
     lineHeight: 1.6
   body-small:
     fontFamily: '"Archivo Variable", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif'
-    fontSize: "0.83rem"
+    fontSize: "0.8125rem"
     fontWeight: 400
     lineHeight: 1.5
   label:
     fontFamily: '"Archivo Variable", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif'
-    fontSize: "0.86rem"
+    fontSize: "0.875rem"
     fontWeight: 700
     lineHeight: 1.6
   button:
     fontFamily: '"Archivo Variable", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif'
-    fontSize: "0.9rem"
+    fontSize: "0.875rem"
     fontWeight: 800
     lineHeight: 1
+  term:
+    fontFamily: '"Archivo Variable", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif'
+    fontSize: "0.75rem"
+    fontWeight: 800
+    lineHeight: 1.6
   badge:
     fontFamily: '"Archivo Variable", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", ui-sans-serif, system-ui, sans-serif'
     fontSize: "0.6875rem"
-    fontWeight: 750
+    fontWeight: 700
     lineHeight: 1.2
     letterSpacing: "0.035em"
   numeral:
@@ -123,8 +140,8 @@ typography:
     letterSpacing: "-0.02em"
     fontVariation: '"wdth" 112'
   mono:
-    fontFamily: '"SFMono-Regular", Consolas, "Liberation Mono", monospace'
-    fontSize: "0.8rem"
+    fontFamily: '"SFMono-Regular", Consolas, "Liberation Mono", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", monospace'
+    fontSize: "0.8125rem"
     fontWeight: 400
 rounded:
   sm: "12px"
@@ -141,6 +158,8 @@ spacing:
   xl: "24px"
   2xl: "32px"
   3xl: "48px"
+  card-pad: "clamp(16px, 3vw, 24px)"
+  panel-pad: "16px 20px"
   gutter: "clamp(16px, 4vw, 48px)"
   section: "clamp(72px, 9vw, 128px)"
 components:
@@ -181,7 +200,7 @@ components:
     textColor: "{colors.ink-950}"
     typography: "{typography.body}"
     rounded: "{rounded.sm}"
-    padding: "10px 13px"
+    padding: "8px 14px"
     height: "44px"
   search-large:
     backgroundColor: "{colors.paper-0}"
@@ -203,26 +222,26 @@ components:
     textColor: "{colors.ink-950}"
     typography: "{typography.badge}"
     rounded: "{rounded.full}"
-    padding: "2px 9px"
+    padding: "2px 10px"
     height: "22px"
   badge-pro:
     backgroundColor: "{colors.yellow-400}"
     textColor: "{colors.ink-950}"
     typography: "{typography.badge}"
     rounded: "{rounded.full}"
-    padding: "2px 9px"
+    padding: "2px 10px"
   badge-hot:
     backgroundColor: "{colors.coral-400}"
     textColor: "{colors.ink-950}"
     typography: "{typography.badge}"
     rounded: "{rounded.full}"
-    padding: "2px 9px"
+    padding: "2px 10px"
   badge-saved:
     backgroundColor: "{colors.paper-0}"
     textColor: "{colors.ink-950}"
     typography: "{typography.badge}"
     rounded: "{rounded.full}"
-    padding: "2px 9px"
+    padding: "2px 10px"
   card:
     backgroundColor: "{colors.paper-0}"
     textColor: "{colors.ink-950}"
@@ -233,19 +252,18 @@ components:
     textColor: "{colors.ink-950}"
     rounded: "{rounded.lg}"
     padding: "16px"
-    height: "96px"
   tool-card-hover:
     backgroundColor: "{colors.yellow-400}"
   result-panel:
     backgroundColor: "{colors.yellow-50}"
     textColor: "{colors.ink-950}"
     rounded: "{rounded.md}"
-    padding: "22px"
+    padding: "16px 20px"
     height: "148px"
   tool-heading-filled:
     textColor: "{colors.ink-950}"
     rounded: "{rounded.xl}"
-    padding: "clamp(20px, 3vw, 32px)"
+    padding: "clamp(16px, 3vw, 24px)"
   category-block:
     textColor: "{colors.ink-950}"
     rounded: "{rounded.xl}"
@@ -343,7 +361,7 @@ These are identity, not state. Each category id maps to one fill through `.categ
 
 **Display Font:** Archivo Variable (self-hosted via `@fontsource-variable/archivo/wdth.css`, `wght` and `wdth` axes)
 **Body Font:** The same stack. Chinese falls through to "PingFang TC", "Noto Sans TC" and "Microsoft JhengHei".
-**Label/Mono Font:** "SFMono-Regular", Consolas, "Liberation Mono", monospace, for data and code only.
+**Label/Mono Font:** "SFMono-Regular", Consolas, "Liberation Mono", then the Chinese system faces, then monospace, so a Chinese character inside it never falls to a serif face. Only code, colour codes, encoded addresses, the dataset line and the device clock use it; every other number is the body face with tabular figures.
 
 **Character:** A wide, heavy grotesk for Latin and numerals sits beside each platform's own Chinese system face at 800 weight. Headings are blunt and tightly tracked. Numbers that are the point (BMI, holiday counts, the device clock) widen to `wdth` 106–116 and use tabular figures. No CJK webfont is loaded, by the user's decision, so Chinese rendering varies slightly by platform.
 
@@ -353,15 +371,20 @@ These are identity, not state. Each category id maps to one fill through `.categ
 - **Headline Page** (800, `clamp(2.2rem, 5vw, 3.6rem)`, 1.08): App Shell page H1 (directory, storage, design-system).
 - **Title Tool** (800, `clamp(1.9rem, 4vw, 2.8rem)`, 1.12): The H1 inside a tool's filled heading. Under 768px it is `clamp(1.5rem, 7.5vw, 1.75rem)`, so a seven-character Chinese name still fits beside the Save star at 320px.
 - **Title Block** (800, `clamp(1.6rem, 1.2rem + 1.2vw, 2.3rem)`, 1.1): Landing category block titles.
-- **Title Section** (800, `clamp(1.2rem, 3vw, 1.55rem)`, 1.25): Tool-page section headings. Directory category headings are 1.35rem.
+- **Title Category** (800, `--font-size-2xl` 1.375rem, 1.25): Directory category headings and the drawer title.
+- **Title Section** (800, `--font-size-xl` `clamp(1.125rem, 2.5vw, 1.25rem)`, 1.35): The title of every card on a tool page, folded or open, and of dialogs.
+- **Title Panel** (800, `--font-size-lg` 1.125rem, 1.35): The parts of a control column, the draw panel, the storage panels.
 - **Body Lead** (500, `clamp(1.0625rem, 1rem + .35vw, 1.3rem)`, 1.6): Landing intro and pitch copy, max 30em.
-- **Body** (400, 1rem, 1.6): Default. FAQ answers cap at 62ch.
-- **Body Small** (400, .83rem, 1.5): Card descriptions and help text.
-- **Label** (700, .86rem): Field labels and legends. Definition terms drop to .72–.75rem at 800.
-- **Badge** (750, .6875rem, +.035em): Status pills, set in the Latin-first stack.
+- **Body** (400, `--font-size-base` 1rem, 1.6): Default, inputs, tool names (at 800). FAQ answers cap at 62ch.
+- **Label** (700, `--font-size-md` .875rem): Field labels, legends, buttons (800), options, status lines, notices.
+- **Body Small** (400, `--font-size-sm` .8125rem, 1.5): Card descriptions, help text, notes, errors (700).
+- **Term** (800, `--font-size-xs` .75rem): Definition terms, table heads, the label over a result.
+- **Badge** (700, `--font-size-2xs` .6875rem, +.035em): Status pills, set in the Latin-first stack.
 - **Numeral** (800, `clamp(2.6rem, 1.9rem + 2vw, 3.4rem)`, .9, `wdth` 116, tabular): Readings in hero slips and demos.
 
 ### Named Rules
+**The One Ramp Rule.** Under the page title there are eight sizes and no others, all `--font-size-*` tokens. Weights are 400, 700 and 800, plus 500 for landing lead copy.
+
 **The Heavy Heading Rule.** Every h1–h3 is 800 weight with -0.02em to -0.035em tracking. `main.css` re-asserts this after Tailwind preflight resets heading weight.
 
 **The Punctuation Break Rule.** Chinese headings and lead copy use `word-break: keep-all` with `overflow-wrap: anywhere`, so lines break at punctuation and never inside a phrase. Headlines also use `text-wrap: balance`.
@@ -374,9 +397,9 @@ These are identity, not state. Each category id maps to one fill through `.categ
 
 **Landing.** Content sits in `.nb-wrap`: `min(1320px, 100%)` with a `clamp(16px, 4vw, 48px)` gutter. The header is 72px (64px under 768px) with a 2px bottom rule. At 1024px and up, the hero is a 7fr / 5fr grid that fills `100svh` minus the header: copy, search and CTA on the left, and the dealt slip deck on the right. The category bento is one column, then two columns at 768px (image-commerce spans both), then a 12-column grid at 1024px (7 + 5, then 4 + 4 + 4). The FAQ becomes a 4fr / 8fr split at 1024px. Sections are spaced `clamp(72px, 9vw, 128px)`. A full-bleed ink closing band precedes the footer.
 
-**App Shell.** At 1024px and up there is a fixed left sidebar of 256px (80px collapsed, animated on `width`) and a sticky 64px topbar with a 2px bottom rule. Pages use `min(1160px, 100%)` with padding of 36px 20px 116px on phones (room for the bottom nav) and 52px 40px 88px on desktop (56px inline at 1280px). Tool pages narrow to `min(980px, 100%)`; a tool that asks for a wide workspace (the image tools and the PDF signature) widens the whole page to `min(1440px, 100%)`, so the heading, the workspace and the sections below share one pair of edges while running text inside the sections keeps a 72ch measure. The directory lays category panels in one column, and in two CSS columns (28px gap, `break-inside: avoid`) at 768px. Below 1024px, a floating bottom nav and a full-screen category drawer replace the sidebar.
+**App Shell.** At 1024px and up there is a fixed left sidebar of 256px (80px collapsed, animated on `width`) and a sticky 64px topbar with a 2px bottom rule. Every page is `min(1440px, 100%)` wide with the same side padding, `--page-gutter`: 16px, 24px from 768px, 40px from 1024px, 56px from 1280px. The topbar uses it too, so its buttons end on the content's right edge and nothing moves sideways between pages. The heading, the workspace and the sections below share one pair of edges, while running text inside the sections keeps a 72ch measure. The top padding is 24px (32px from 1024px), and the bottom leaves 116px for the bottom nav, 88px on desktop. The directory lays category panels in one column, and in two CSS columns (24px gap, `break-inside: avoid`) at 768px. Below 1024px, a floating bottom nav and a full-screen category drawer replace the sidebar.
 
-**Rhythm.** Spacing is not tokenized in CSS. The observed rhythm is a 4px base (4 / 8 / 12 / 16 / 20 / 24 / 32 / 48) with frequent 2px half-steps (6 / 10 / 14 / 18 / 22) for internal padding. Fluid `clamp()` padding is used on large containers. Every interactive target is at least 44×44px.
+**Rhythm.** A 4px base (4 / 8 / 12 / 16 / 20 / 24 / 32 / 48) with 2px half-steps for padding inside small controls. Three shared values are tokens: `--card-pad` (`clamp(16px, 3vw, 24px)`, every card and the tool heading), `--panel-pad` (16px 20px, a panel inside a card) and `--control-height` (44px). Cards, panels and field groups sit 16px apart, controls in a row 8px, columns 24px. Every interactive target is at least 44×44px.
 
 **Breakpoints.** 480px (header "all tools" link appears), 768px (two columns), 1024px (sidebar, hero split, 12-column bento), 1280px (wider page padding, four-column state matrix).
 
@@ -397,13 +420,13 @@ The only blur-free veil is the drawer scrim: ink at 58% via `color-mix`. Two edi
 
 ## Shapes
 
-**Rules.** `--rule: 2px` is the structural line. 1.5px is used inside fills (badge outlines, the dividers between tool rows in a category block, the mini-calendar cells). 1px `border-subtle` is used for hairlines inside ruled containers. Dashed 2px means "drop here, or this differs": file pickers, empty states, make-up workdays, user-changed calendar days, and placement guides.
+**Rules.** `--rule: 2px` is the structural line. `--rule-fine: 1.5px` outlines what only informs (badges, chips, tags) and divides rows inside a fill (tool rows in a category block, the mini-calendar cells). 1px `border-subtle` is used for hairlines inside ruled containers. Dashed 2px means "drop here, or this differs": file pickers, empty states, make-up workdays, user-changed calendar days, and placement guides.
 
 **Radius ladder** (scales with container size):
 - **Pill** (999px): every button, search field, option toggle, badge, chip, round icon button and progress bar.
 - **Small** (12px): text inputs, selects, 40px icon tiles, sidebar links, and small rows.
-- **Medium** (16px): inner panels, result panels, saved-tool rows, and notices.
-- **Large** (20px): cards, tool workspaces, the search dropdown, hero slips, FAQ rows, and the mobile nav.
+- **Medium** (16px): inner panels, result panels, and notices.
+- **Large** (20px): cards, saved-tool and local-asset rows, tool workspaces, the search dropdown, hero slips, FAQ rows, and the mobile nav.
 - **Extra Large** (28px): landing category blocks and the filled tool heading.
 
 The brand mark is a 32px yellow square (9px radius, 2px ink rule) holding a 10px ink dot. Swatches are 16px squares with a 2px ink rule.
@@ -416,7 +439,7 @@ The brand mark is a 32px yellow square (9px radius, 2px ink rule) holding a 10px
 ### Buttons
 Confident, flat pills that never lift.
 - **Shape:** Full pill (999px), 2px border, min-height 44px (36px small, 48px large, 44×44 icon).
-- **Primary:** Ink fill with paper text, label at .9rem / 800. Hover becomes yellow with ink text and an ink rule. Active drops to `ink-800`. Dark mode: chalk fill with ink text.
+- **Primary:** Ink fill with paper text, label at .875rem / 800. Hover becomes yellow with ink text and an ink rule. Active drops to `ink-800`. Dark mode: chalk fill with ink text.
 - **Outline / Secondary / Ghost:** Surface fill with an ink rule (ghost has no rule). Hover fills yellow. The tool heading's "Save" toggle is an outline pill with `aria-pressed`.
 - **Header utilities** (search link, theme, locale): outline pills that **invert to ink** on hover instead of turning yellow.
 - **Hero / CTA** (landing): 56px tall, 26px inline padding, 1.0625rem / 800, with a trailing arrow. The ink variant hovers to yellow. The yellow variant (closing band) hovers to paper. On hover the arrow slides 5px right, and on press the button settles 2px down.
@@ -424,31 +447,32 @@ Confident, flat pills that never lift.
 - **Disabled:** native `disabled` / `aria-disabled` at 55% opacity, with no pointer events.
 
 ### Chips and Badges
-- **Status badges:** pill, 1.5px ink outline, .6875rem / 750, padding 2px 9px. NEW is mint, PRO is yellow, HOT (熱門) is coral, and Saved (常用) is a surface fill. PRO is a visual label only and never gates access.
+- **Status badges:** pill, 1.5px ink outline, .6875rem / 700, padding 2px 10px. NEW is mint, PRO is yellow, HOT (熱門) is coral, and Saved (常用) is a surface fill. PRO is a visual label only and never gates access.
 - **Option pills** (BMI units, NTD purposes, picker options): 44px pills with a 2px rule and a native radio inside. When checked they become a yellow fill, an ink rule and 700 text.
-- **Summary chips** (picker names, workbench steps): small pills with a 2px rule on a subtle or paper ground. Landing step chips light to ink-on-fill in sequence.
+- **Summary chips** (picker names and counts, the size saved, year tags): small pills with a 1.5px rule on the ground they sit on. Landing step chips light to ink-on-fill in sequence.
 
 ### Cards / Containers
 - **Corner Style:** 20px (`rounded.lg`) by default.
 - **Background:** surface (paper or night-900).
 - **Shadow Strategy:** none (see Elevation & Depth).
 - **Border:** 2px `--color-border`.
-- **Tool card** (directory): a 96px-min row with a 40px icon tile in the category fill (2px ink rule, 12px radius), the name at 800, a .83rem description, badges top-right, and a trailing arrow. On hover the whole card fills yellow and the arrow turns ink.
+- **Tool card** (directory): a row with a 40px icon tile centred on its text in the category fill (2px ink rule, 12px radius), the name at 800, a .8125rem description, badges top-right, and a trailing arrow. On hover the whole card fills yellow and the arrow turns ink.
 - **Tool workspace:** a ruled card with `clamp(16px, 3vw, 24px)` padding and a two-column grid at 768px (inputs left, result right).
 - **Wide tool workspace:** the picture on the left on a warm `paper-50` frame, every control in a right column of `clamp(280px, 26vw, 340px)` behind a 1px divider. In the canvas editors (brand promo image, product workbench) the left column holds only the photo strip, the canvas and its one line of help, and stays in view while the controls scroll; numbers that repeat a drag gesture fold into a closed disclosure. The photo strip never sets the column's width: past what fits, its thumbnails scroll inside it. The product workbench sizes its canvas for the screen left once the heading scrolls away (the stage sticks 80px from the top), so the first screen shows the canvas's top beside the jobs and a short scroll brings all of it in.
-- **Result panel:** min 148px, 22px padding, 16px radius, 2px rule, on Result Cream. The answer is set at `clamp(1.15rem, 3vw, 1.6rem)`. Under 768px, stacked below its fields, it is only as tall as its content (14px 18px 16px padding), so the buttons after it stay on the first screen.
+- **Result panel:** min 148px, `--panel-pad`, 16px radius, 2px rule, on Result Cream, filled from the top. The order never changes: a .75rem label, the answer at `clamp(1.15rem, 3vw, 1.6rem)` / 800, the same answer said another way at 1rem / 700, then what it rests on at .8125rem in muted ink. Under 768px, stacked below its fields, it is only as tall as its content, so the buttons after it stay on the first screen.
+- **Notice:** 12px 16px padding, 2px rule, 16px radius, .875rem / 1.6. Only the rule and ground colour say how serious it is, and an icon or the words say it again.
 - **Filled tool heading:** the tool page header is a block of its category fill (28px radius, 2px ink rule, ink text) holding the H1, the description and the Save pill. Its icon tile, when shown, sits on paper. Under 768px it gives its height to the workspace: the H1 and a 44×44 star-only Save toggle share the first row (the words stay its accessible name, and the star fills once saved), and the description runs the full width below.
-- **Disclosure cards** ("Before you start", FAQ): ruled cards whose `<summary>` is a 44px row with a chevron that rotates 180° when open.
+- **Disclosures:** every `<summary>` is a 44px row with a 20px chevron that rotates 180° when open. On a card ("Before you start", FAQ) the chevron stands on the card's right edge; inside running text it follows its words.
 
 ### Inputs / Fields
-- **Style:** 2px ink rule, 12px radius, 44px min height, 10px 13px padding, on surface. Placeholder uses muted ink.
+- **Style:** 2px ink rule, 12px radius, 44px high, 8px 14px padding, on surface. Placeholder uses muted ink.
 - **Focus:** the border stays ink, plus a 3px `--color-focus-ring` outline at 2px offset (ink in light mode, yellow in dark mode).
-- **Error / Disabled:** `aria-invalid` turns the border destructive and a bold .8rem error line follows. Disabled uses the subtle ground at 55%.
+- **Error / Disabled:** `aria-invalid` turns the border destructive and a bold .8125rem error line follows. Disabled uses the subtle ground at 55%.
 - **Select:** native appearance removed, with a 16px chevron drawn from the per-theme `--select-chevron` token.
 - **Large search:** a 64px pill with a 2px ink rule, a leading search icon and a trailing clear button. Results open 8–10px below in a 20px-radius ruled panel whose rows hover yellow.
 
 ### Navigation
-- **Sidebar** (≥1024px): white or night surface with a 2px right rule. It holds the brand row (72px) and three primary links (all tools, saved, local assets), then a saved-tools group and one group per category, each titled with its 12px fill swatch. Links are 44px with 12px radius in muted ink. Hover is yellow. The current link is an **ink block** with paper text. In light mode the sidebar is never a full black panel.
+- **Sidebar** (≥1024px): white or night surface with a 2px right rule. It holds the brand row (64px, so its bottom rule runs into the topbar's) and three primary links (all tools, saved, local assets), then a saved-tools group and one group per category, each titled with its 12px fill swatch. Icons and swatches share a 20px column and every label starts on the same line. Links are 44px with 12px radius in muted ink. Hover is yellow. The current link is an **ink block** with paper text. In light mode the sidebar is never a full black panel.
 - **Topbar:** sticky, 64px, with a 2px bottom rule on the page background. It shows the brand (hidden at ≥1024px), a "find a tool" pill, and the theme and locale pills.
 - **Landing header:** 72px, with a 2px bottom rule. It holds the brand mark, an "all tools" pill (hidden under 480px), and the theme and locale pills.
 - **Mobile nav** (<1024px): a floating 68px bar inset 12px from the edges, with a 2px rule and 20px radius, and four 56px items (home, tools, categories drawer, saved). The active item is an ink block.

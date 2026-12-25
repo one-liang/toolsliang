@@ -380,7 +380,7 @@ test('1366×768 與 1920×1080：寬版頁與標題、說明同寬，開啟 PDF 
   const workspace = page.locator('.tool-page__workspace')
   const heading = page.locator('.tool-heading')
   const sections = page.locator('.tool-contract').first()
-  // The page widens past a standard tool page's 980px, and the heading and the sections widen with it (#124).
+  // Every tool page shares one width, well past a 980px reading column, and the heading and the sections keep the same edges (#124).
   const edges = async () => Promise.all([workspace, heading, sections].map(async block => {
     const box = (await block.boundingBox())!
     return [Math.round(box.x), Math.round(box.x + box.width)]
@@ -461,7 +461,11 @@ test('雙語工具頁說明本機邊界與限制，並指向同一個工具', as
   await expect(page.locator('.tool-contract__body')).toContainText('不是憑證式數位簽章')
   await expect(page.locator('.tool-contract__body')).toContainText('不會驗證簽署人身分')
   await expect(page.getByRole('heading', { name: '這個工具怎麼處理你的內容' })).toBeVisible()
-  await expect(page.getByRole('link', { name: '這個工具用到的開放原始碼授權' })).toHaveAttribute('href', '/zh-tw/licenses/')
+  // The engine's licences ask for their notices to be served; no page links to the file.
+  const notices = await page.request.get('/third-party-notices.txt')
+  expect(notices.status()).toBe(200)
+  expect(notices.headers()['content-type']).toContain('text/plain')
+  expect(await notices.text()).toContain('Copyright 2024 Mozilla Foundation')
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://toolsliang.com/zh-tw/tools/pdf-signature/')
   await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveAttribute('href', 'https://toolsliang.com/en/tools/pdf-signature/')
 

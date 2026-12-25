@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { HardDrive } from '@lucide/vue'
 import { localAssetCopy } from '@/features/shell/local-assets/content'
 import { isSupportedLocale } from '@/features/tools/catalog'
 
@@ -19,12 +18,9 @@ useSeoMeta({ robots: 'noindex, follow' })
 
 <template>
   <main id="main-content" class="workspace-page storage-page" tabindex="-1">
-    <header class="tool-heading tool-heading--with-icon">
-      <span class="tool-heading__icon"><HardDrive :size="26" aria-hidden="true" /></span>
-      <div>
-        <h1>{{ copy.title }}</h1>
-        <p>{{ copy.intro }}</p>
-      </div>
+    <header class="workspace-heading">
+      <h1>{{ copy.title }}</h1>
+      <p>{{ copy.intro }}</p>
     </header>
 
     <LocalAssetManager :locale="locale" />

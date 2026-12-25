@@ -2,8 +2,7 @@
 import { Star } from '@lucide/vue'
 import { computed } from 'vue'
 import { Button } from '@/components/ui/button'
-import { openSourceComponentsFor } from '@/features/shell/open-source-licences'
-import { copy, formatReviewDate, getCategory, getTool, getToolWorkspaceWidth, isSupportedLocale } from '@/features/tools/catalog'
+import { copy, formatReviewDate, getCategory, getTool, isSupportedLocale } from '@/features/tools/catalog'
 import { getToolFaq } from '@/features/tools/faq'
 import { buildToolStructuredData } from '@/features/tools/structured-data'
 import { getToolWorkspaceAssets, resolveToolWorkspace } from '@/features/tools/workspace-resolver'
@@ -20,10 +19,7 @@ const tool = computed(() => getTool(String(route.params.slug))!)
 const saved = computed(() => isSaved(tool.value.slug))
 const category = computed(() => getCategory(tool.value.category)!)
 const workspace = computed(() => resolveToolWorkspace(tool.value.routeComponentKey)!)
-// Only the workspace widens; everything else on the page keeps the reading column.
-const wideWorkspace = computed(() => getToolWorkspaceWidth(tool.value) === 'wide')
 const faq = computed(() => getToolFaq(tool.value.seo.contentKey, locale.value))
-const shipsOpenSource = computed(() => openSourceComponentsFor(tool.value.slug).length > 0)
 
 useHead(() => ({ link: getToolWorkspaceAssets(tool.value.routeComponentKey).map(href => ({ rel: 'preload', as: 'fetch', href, crossorigin: 'anonymous' as const })) }))
 
@@ -38,7 +34,7 @@ usePageSeo({
 </script>
 
 <template>
-  <main id="main-content" :class="['workspace-page', 'tool-page', { 'tool-page--wide': wideWorkspace }]" tabindex="-1">
+  <main id="main-content" class="workspace-page tool-page" tabindex="-1">
     <nav class="breadcrumbs" :aria-label="locale === 'en' ? 'Breadcrumb' : '麵包屑導覽'">
       <NuxtLink :to="withLocale('/tools/')">{{ locale === 'en' ? 'All tools' : '全部工具' }}</NuxtLink>
       <span aria-hidden="true">/</span>
@@ -139,9 +135,5 @@ usePageSeo({
     <CalendarYearLinks v-if="tool.slug === 'taiwan-calendar'" :locale="locale" />
 
     <RelatedTools :slug="tool.slug" :locale="locale" />
-
-    <p v-if="shipsOpenSource" class="tool-licences-link">
-      <NuxtLink :to="withLocale('/licenses/')">{{ locale === 'en' ? 'Open-source licences used by this tool' : '這個工具用到的開放原始碼授權' }}</NuxtLink>
-    </p>
   </main>
 </template>

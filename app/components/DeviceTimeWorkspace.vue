@@ -133,10 +133,10 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
-.device-time__hour-cycle { min-width: 0; margin: 20px 0 0; padding: 0; border: 0; }
-.device-time__hour-cycle legend { margin-bottom: 8px; padding: 0; font-size: .86rem; font-weight: 700; }
-.device-time__status { display: flex; align-items: flex-start; gap: 8px; margin: 0; font-size: .875rem; }
-.device-time__status--visible { margin-top: 16px; padding: 12px 16px; border: 1px solid var(--color-muted-foreground); border-radius: var(--radius-sm); }
+.device-time__hour-cycle { min-width: 0; margin: 16px 0 0; }
+.device-time__status { display: flex; align-items: flex-start; gap: 8px; margin: 0; font-size: var(--font-size-md); }
+.device-time__status svg { margin-top: 2px; }
+.device-time__status--visible { margin-top: 16px; padding: 12px 16px; border: var(--rule) solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface-subtle); font-weight: 700; }
 .device-time__status--success { color: var(--color-success); background: var(--color-success-surface); border-color: var(--color-success); }
 .device-time__status--error { color: var(--color-destructive); background: var(--color-destructive-surface); border-color: var(--color-destructive); }
 </style>

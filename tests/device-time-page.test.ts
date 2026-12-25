@@ -120,7 +120,6 @@ describe('裝置時間公開工具頁', () => {
     const handling = page.get('.tool-contract--handling')
     expect(handling.get('h2').text()).toBe(locale === 'en' ? 'How this tool handles your content' : '這個工具怎麼處理你的內容')
     expect(handling.text()).toContain(locale === 'en' ? 'Readings are never sent or saved' : '不傳送或保存讀值')
-    expect(page.find('.tool-licences-link').exists(), '沒有用到需要標示授權的元件').toBe(false)
   })
 
   it.each(['zh-tw', 'en'])('以 %s 提供可見 FAQ 並說明讀值與設定不保存', async (locale) => {

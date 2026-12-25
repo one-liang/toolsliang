@@ -15,8 +15,8 @@ import type { PublishedToolDefinition } from '../catalog'
  * `docs/research/009-pdf-local-editing-engine-and-safety-boundary.md`. Since #82
  * the workspace holds only the signing itself, so the two sentences a visitor
  * has to read about what this is not live in the before-you-start answer below.
- * The tool cites no outside content, and the libraries it ships are credited on
- * the open-source licences page instead of under "sources".
+ * The tool cites no outside content, so it lists no "sources"; the libraries it
+ * ships are how it works, not where its answer comes from.
  */
 export const pdfSignatureDefinition: PublishedToolDefinition = {
   slug: 'pdf-signature', category: 'document', icon: 'pen-line',
@@ -45,7 +45,7 @@ export const pdfSignatureDefinition: PublishedToolDefinition = {
     'zh-tw': 'PDF、頁面預覽、簽名筆跡與輸出檔只在這台裝置處理，密碼不會被傳送或保存。',
     en: 'The PDF, its page previews, your signature strokes, and the exported file are handled on this device only, and a password is never sent or stored.',
   },
-  pagePresentation: { showHeadingIcon: false, showLocalProcessingStatement: true, workspace: 'wide' },
+  pagePresentation: { showHeadingIcon: false, showLocalProcessingStatement: true },
   seo: {
     contentKey: 'pdf-signature',
     title: {

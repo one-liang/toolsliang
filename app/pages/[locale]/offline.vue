@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { CloudOff } from '@lucide/vue'
 import { Button } from '@/components/ui/button'
 import { isSupportedLocale, publishedTools } from '@/features/tools/catalog'
 
@@ -21,16 +20,13 @@ useHead(() => ({
 
 <template>
   <main id="main-content" class="workspace-page offline-page" tabindex="-1">
-    <header class="offline-page__heading">
-      <span class="offline-page__icon"><CloudOff :size="26" aria-hidden="true" /></span>
-      <div>
-        <h1>{{ locale === 'en' ? 'You are offline' : '目前無法連線' }}</h1>
-        <p>
-          {{ locale === 'en'
-            ? 'This page has not been stored on your device yet. Tools you already opened keep working offline, because they run entirely on this device.'
-            : '這個頁面還沒有存到你的裝置上。已經開啟過的工具仍可離線使用，因為它們完全在這台裝置上執行。' }}
-        </p>
-      </div>
+    <header class="workspace-heading">
+      <h1>{{ locale === 'en' ? 'You are offline' : '目前無法連線' }}</h1>
+      <p>
+        {{ locale === 'en'
+          ? 'This page has not been stored on your device yet. Tools you already opened keep working offline, because they run entirely on this device.'
+          : '這個頁面還沒有存到你的裝置上。已經開啟過的工具仍可離線使用，因為它們完全在這台裝置上執行。' }}
+      </p>
     </header>
 
     <section class="tool-contract" aria-labelledby="offline-available">

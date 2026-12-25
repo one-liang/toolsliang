@@ -9,7 +9,7 @@ export const imageCompressorDefinition: PublishedToolDefinition = {
   processingClass: 'worker', routeComponentKey: 'ImageCompressorWorkspace', offlineMode: 'ready', capabilities: ['javascript', 'web-worker'],
   acceptedInput: { 'zh-tw': '一次一張或多張 JPEG、PNG、WebP，最多 20 張、合計 200 MiB；每張最多 25 MiB、2,400 萬像素、單邊 8,192 像素。不支援 HEIC／HEIF。', en: 'One or more JPEG, PNG, or WebP images at a time, up to 20 and 200 MiB in all; each up to 25 MiB, 24 megapixels, and 8,192 pixels per side. HEIC/HEIF is not supported.' },
   localProcessingStatement: { 'zh-tw': '圖片、預覽與輸出只在此裝置處理，不傳送或自動保存。', en: 'Images, previews, and output are processed only on this device, never sent or automatically saved.' },
-  pagePresentation: { showHeadingIcon: false, showLocalProcessingStatement: true, workspace: 'wide' },
+  pagePresentation: { showHeadingIcon: false, showLocalProcessingStatement: true },
   seo: {
     contentKey: 'image-compressor',
     title: { 'zh-tw': '圖片壓縮：JPG、PNG、WebP 批次壓縮，不用上傳', en: 'Image Compressor: JPEG, PNG, and WebP Without Uploading' },

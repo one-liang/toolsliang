@@ -77,25 +77,43 @@ toolsliang 採「無陰影的新粗獷工具站」：白紙、墨色 2px 邊界�
 
 - 繁體中文：各平台系統字型 `"PingFang TC", "Noto Sans TC", "Microsoft JhengHei"`；使用者選擇不自架中文字型。
 - 英文與數字：自架 `"Archivo Variable"`（`@fontsource-variable/archivo/wdth.css`，含 `wght` 與 `wdth` 軸），中英文頁面的字型堆疊都以它開頭，讓數字與英文一致。
-- 等寬：`"SFMono-Regular", Consolas, "Liberation Mono", monospace`，只用於程式碼與資料。
+- 等寬：`"SFMono-Regular", Consolas, "Liberation Mono"` 之後接繁體中文系統字型再接 `monospace`，夾在其中的中文才不會退成明體。只用於程式碼、色碼、編碼後的網址、資料版本列與裝置時鐘；輸入框、結果與表格裡的數字用內文字型加 `tabular-nums`。
 
 | 用途 | Size / line-height | Weight |
 |---|---|---:|
 | 首頁 H1 | `clamp(2.6rem, 1.15rem + 5.1vw, 5.6rem) / 1.1` | 800 |
 | 頁面 H1 | `clamp(2.2rem, 5vw, 3.6rem) / 1.08` | 800 |
 | 工具頁 H1 | `clamp(1.9rem, 4vw, 2.8rem) / 1.12` | 800 |
-| 區段 H2 | `clamp(2.1rem, 1.3rem + 3vw, 3.9rem) / 1.08`（首頁）、`1.2–1.55rem`（工具頁） | 800 |
-| 內文 | `1rem / 1.6`，首頁 `1.0625–1.3rem` | 400–600 |
-| 標籤與說明 | `0.75–0.9rem` | 700–800 |
+| 首頁區段 H2 | `clamp(2.1rem, 1.3rem + 3vw, 3.9rem) / 1.08` | 800 |
+
+頁面標題以下的字級只有這一組 token，新元件不自訂中間值：
+
+| Token | Size | 用途 | Weight |
+|---|---|---|---:|
+| `font-size-2xl` | `1.375rem` | 目錄分類標題、分類 drawer 標題 | 800 |
+| `font-size-xl` | `clamp(1.125rem, 2.5vw, 1.25rem)` | 卡片標題（說明、常見問題、來源、對照表、對話框） | 800 |
+| `font-size-lg` | `1.125rem` | 面板標題（操作欄各段、抽選結果、儲存用量） | 800 |
+| `font-size-base` | `1rem` | 內文、輸入框、工具名稱 | 400／800 |
+| `font-size-md` | `.875rem` | 欄位標籤、按鈕、選項、狀態與提示框、面板內小標題 | 400／700／800 |
+| `font-size-sm` | `.8125rem` | 說明、描述、錯誤訊息、註解 | 400／700 |
+| `font-size-xs` | `.75rem` | 名詞（`dt`）、表頭、結果標籤 | 700／800 |
+| `font-size-2xs` | `.6875rem` | 狀態標籤、日曆小註 | 400／700 |
+
+字重只用 400、700、800；首頁的導言與分類說明另用 500。首頁內文比 App Shell 大一級（`1.0625rem`）。
 
 標題一律 800 字重（Tailwind preflight 會把 heading 重設為 inherit，`main.css` 明確設回）。字距不低於 `-0.04em`；中文段落以 `word-break: keep-all` 在標點處斷行，不在詞中間斷開。不使用 eyebrow（標題上方的小標）。
 
 ## Spacing、radius、border、shadow、z-index
 
-- Spacing：以 4px 為基線（`0 / 4 / 8 / 12 / 16 / 20 / 24 / 32 / 40 / 48 / 64 / 80`），元件內距允許 2px 半階（6、10、14、18、22）；目前沒有 spacing token，數值寫在元件規則內。
-- 表單間距：欄位標籤自成一行、位於控制項上方，兩者相距 8px；控制項（`.ui-input`）是區塊元素，不與標籤並排在同一列。工作區內的提示框（`.capability-warning`、`.capability-checking`）與上下區塊至少相距 16px，一組欄位或欄位網格接在段落之後也留 16px；垂直 margin 互相合併，元件自己要求的較大間距仍然有效。
+- Spacing：以 4px 為基線（`0 / 4 / 8 / 12 / 16 / 20 / 24 / 32 / 40 / 48 / 64 / 80`），元件內距允許 2px 半階（6、10、14、18）。共用的版面數值是 token：
+  - `page-gutter`：頁面、頂列與分類 drawer 的左右邊距，`16px`，≥768px `24px`，≥1024px `40px`，≥1280px `56px`。
+  - `card-pad=clamp(16px, 3vw, 24px)`：所有卡片與工具頁標頭的內距；疊在一起的卡片，標題因此落在同一條線上。
+  - `panel-pad=16px 20px`：卡片內的面板（結果、抽選舞台、壓縮摘要、選圖區）。
+  - `control-height=44px`：按鈕、輸入框、選單與選項同高。
+- 卡片與卡片之間、面板與面板之間 16px；並排的控制項 8px；欄與欄之間 24px。
+- 表單間距：欄位標籤自成一行、位於控制項上方，兩者相距 8px；控制項（`.ui-input`）是區塊元素，不與標籤並排在同一列。工作區內的提示框與上下區塊至少相距 16px，一組欄位或欄位網格接在段落之後也留 16px；垂直 margin 互相合併，元件自己要求的較大間距仍然有效。
 - Radius：`radius-sm=12px`、`radius-md=16px`、`radius-lg=20px`、`radius-xl=28px`、`radius-full=999px`。按鈕、搜尋框與選項為膠囊；分類區塊與工具頁標頭用 28px。
-- Border：`--rule: 2px` 的墨色邊界是主要結構；容器內再分隔時改用 `border-subtle` 細線，避免框中框都用全重邊界。不使用寬於 1px 的彩色側邊條紋。
+- Border：`--rule: 2px` 的墨色邊界是主要結構；只傳達資訊、不能按的標籤與膠囊用 `--rule-fine: 1.5px`；容器內再分隔時改用 `border-subtle` 細線，避免框中框都用全重邊界。不使用寬於 1px 的彩色側邊條紋。
 - Shadow：無。任何元件、overlay 與 hover 都不使用陰影；品牌宣傳圖選取框與 PDF 簽名選取框外的白色描邊，是在任意圖片上辨識選取的輪廓，不是深度。
 - Z-index：`0 / 20 / 40 / 60 / 80 / 100`；分類 drawer 用 61 疊在自己的遮罩（60）之上，元件內部可用 1–5 排列子元素。不在頁面內任意新增更大的數值。
 
@@ -107,9 +125,9 @@ toolsliang 採「無陰影的新粗獷工具站」：白紙、墨色 2px 邊界�
 | `phone-lg` | `480px` | 顯示首頁頁首的「全部工具」連結 |
 | `tablet` | `768px` | 雙欄分類網格與首頁分類區塊 |
 | `desktop` | `1024px` | 可收合左側欄（256px／80px）；首頁 7:5 首屏與 12 欄分類區塊 |
-| `desktop-lg` | `1280px` | 增加工作區左右留白；首頁 1320px、工具頁 980px（寬版工作區 1440px）的寬度上限在所有寬度都生效 |
+| `desktop-lg` | `1280px` | 增加頁面左右留白；首頁 1320px、App Shell 頁面 1440px 的寬度上限在所有寬度都生效 |
 
-工具頁預設整頁 980px。工具定義的 `pagePresentation.workspace` 設為 `wide` 時，只有工作區可延伸到 1440px（含兩側頁面邊距）；麵包屑、標頭、「開始前先知道」、常見問題與資料來源仍留在標準工具頁的閱讀欄，置中對齊。頁面不依 slug 判斷寬度，工具在自己的定義裡開啟。
+App Shell 的每一頁（目錄、常用、工具、本機資產、離線、設計系統）寬度相同：最寬 1440px，含兩側 `page-gutter`。換頁時左右緣不移動，頂列的按鈕也對齊同一條右緣。說明、常見問題與來源的段落在卡片內以 72ch 為上限，不隨卡片拉長。
 
 ## Motion
 
@@ -137,6 +155,18 @@ toolsliang 採「無陰影的新粗獷工具站」：白紙、墨色 2px 邊界�
 | Disabled | 原生 `disabled`／`aria-disabled`，opacity 55% |
 | Loading | `aria-busy=true` 加文字說明 |
 | Error／Success | 語意色文字＋icon＋邊框 |
+
+### 結果面板
+
+所有計算工具共用 `.result-panel`：`result-surface` 底、2px 墨框、16px 圓角、`panel-pad` 內距，內容由上往下排。順序固定為標籤（`xs`／700）、答案（`clamp(1.15rem, 3vw, 1.6rem)`／800）、同一個答案的另一種說法（`base`／700）、依據與註解（`sm`、次要文字色）。還沒有結果時只有標籤與一句 `md` 說明。桌面最低 148px；手機依內容高度，讓後面的按鈕留在第一個畫面。
+
+### 提示框
+
+能力不足、本機保存、匯入錯誤、刪除確認、日曆超出範圍與 PDF 警告共用同一組規則：內距 `12px 16px`、2px 框、16px 圓角、`md` 字級、行高 1.6。嚴重程度只改邊框與底色（一般、warning、destructive），並以 icon 或文字再說一次。
+
+### 摺疊
+
+「開始前先知道」、常見問題、逐張下載、數值調整、資料日期與明細共用一列 44px 的 `summary`，右側是 20px 的箭頭，展開時轉 180°。卡片型的箭頭靠卡片右緣，標題用 `font-size-xl`；夾在內文裡的箭頭緊跟文字，字級 `md`。
 
 ### 工具狀態標籤
 
