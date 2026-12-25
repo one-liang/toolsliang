@@ -2,7 +2,6 @@
 import { Star } from '@lucide/vue'
 import { computed } from 'vue'
 import { Button } from '@/components/ui/button'
-import { openSourceComponentsFor } from '@/features/shell/open-source-licences'
 import { copy, formatReviewDate, getCategory, getTool, isSupportedLocale } from '@/features/tools/catalog'
 import { getToolFaq } from '@/features/tools/faq'
 import { buildToolStructuredData } from '@/features/tools/structured-data'
@@ -21,7 +20,6 @@ const saved = computed(() => isSaved(tool.value.slug))
 const category = computed(() => getCategory(tool.value.category)!)
 const workspace = computed(() => resolveToolWorkspace(tool.value.routeComponentKey)!)
 const faq = computed(() => getToolFaq(tool.value.seo.contentKey, locale.value))
-const shipsOpenSource = computed(() => openSourceComponentsFor(tool.value.slug).length > 0)
 
 useHead(() => ({ link: getToolWorkspaceAssets(tool.value.routeComponentKey).map(href => ({ rel: 'preload', as: 'fetch', href, crossorigin: 'anonymous' as const })) }))
 
@@ -132,9 +130,5 @@ usePageSeo({
       </div>
       <p>{{ copy(tool.localProcessingStatement, locale) }}</p>
     </section>
-
-    <p v-if="shipsOpenSource" class="tool-licences-link">
-      <NuxtLink :to="withLocale('/licenses/')">{{ locale === 'en' ? 'Open-source licences used by this tool' : '這個工具用到的開放原始碼授權' }}</NuxtLink>
-    </p>
   </main>
 </template>

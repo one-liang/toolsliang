@@ -588,7 +588,7 @@ details.tool-contract[open] { padding-bottom: var(--card-pad); }
 :is(.calendar-edition__details, .working-day__breakdown):not([open]) { margin-bottom: -8px; }
 :is(.calendar-edition__details, .working-day__breakdown) > summary { width: fit-content; gap: 6px; color: var(--color-foreground); }
 /* Cards stacked on one page carry one size of title, folded or not. */
-:is(.tool-contract__summary, .tool-section-heading, .licences-page__component) h2 { margin: 0; font-size: var(--font-size-xl); line-height: 1.35; letter-spacing: -.02em; }
+:is(.tool-contract__summary, .tool-section-heading) h2 { margin: 0; font-size: var(--font-size-xl); line-height: 1.35; letter-spacing: -.02em; }
 .tool-contract__body, .tool-contract--faq .tool-faq { padding-top: 8px; }
 .tool-contract__body > p { margin-bottom: 0; }
 .tool-contract__body > p + dl { margin-top: 16px; }
@@ -603,15 +603,9 @@ details.tool-contract[open] { padding-bottom: var(--card-pad); }
 .tool-contract__source-list { display: grid; gap: 12px; margin: 16px 0 0; padding: 0; list-style: none; font-size: var(--font-size-md); }
 .tool-contract__source-list li { display: grid; gap: 2px; }
 .tool-contract__source-list span { color: var(--color-muted-foreground); }
-.tool-contract__source-list a, .tool-licences-link a, .licences-page a { color: var(--color-primary-strong); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.tool-contract__source-list a { color: var(--color-primary-strong); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
 .tool-contract--handling .tool-section-heading { margin-bottom: 8px; }
 .tool-contract--handling p { margin: 0; }
-.tool-licences-link { margin: 16px 0 0; font-size: var(--font-size-md); }
-.licences-page__component > p { margin: 8px 0 16px; }
-/* Four short facts sit side by side where there is room, instead of leaving half the card empty. */
-.licences-page__component dl { grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px 24px; align-items: start; }
-.licences-page__tools { display: flex; flex-wrap: wrap; gap: 4px 14px; }
-.licences-page__notice { display: block; margin-top: 2px; color: var(--color-muted-foreground); font-size: var(--font-size-sm); }
 /* A table keeps a frame of its own: it is data, not a card. */
 .tool-reference__table { overflow: hidden; border: var(--rule) solid var(--color-border-subtle); border-radius: var(--radius-md); }
 .tool-reference table { width: 100%; border-spacing: 0; background: var(--color-surface); }

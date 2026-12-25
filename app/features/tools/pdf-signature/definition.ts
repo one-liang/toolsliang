@@ -15,8 +15,8 @@ import type { PublishedToolDefinition } from '../catalog'
  * `docs/research/009-pdf-local-editing-engine-and-safety-boundary.md`. Since #82
  * the workspace holds only the signing itself, so the two sentences a visitor
  * has to read about what this is not live in the before-you-start answer below.
- * The tool cites no outside content, and the libraries it ships are credited on
- * the open-source licences page instead of under "sources".
+ * The tool cites no outside content, so it lists no "sources"; the libraries it
+ * ships are how it works, not where its answer comes from.
  */
 export const pdfSignatureDefinition: PublishedToolDefinition = {
   slug: 'pdf-signature', category: 'document', icon: 'pen-line',

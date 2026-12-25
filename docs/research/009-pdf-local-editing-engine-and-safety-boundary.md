@@ -477,6 +477,7 @@ Word to PDF 的可行性驗證（#28）可以直接沿用這裡的：授權與�
 > 前兩句一字不改地放在頁面下方「開始前先知道」，並由常見問題「這等於在 PDF 上簽名生效嗎？」再說一次；
 > `password-stays-on-device`、`saved-signature-is-local`、`original-pages-untouched` 與 `decrypted-export`
 > 仍是對應欄位與下載按鈕旁的說明。原本使用的程式庫（pdf.js、@cantoo/pdf-lib）改在「開放原始碼授權」頁標示，不列在「資料來源與審閱」。
+> **2026-12-25 修訂**：依使用者決定，「開放原始碼授權」頁已移除；程式庫的版本與授權仍記錄在本文件第 2 節。
 
 ### 10.2 禁止用語
 
