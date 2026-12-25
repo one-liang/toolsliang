@@ -36,7 +36,7 @@ export const workingDayCalculatorDefinition: PublishedToolDefinition = {
   pagePresentation: { showHeadingIcon: false, showLocalProcessingStatement: true },
   seo: {
     contentKey: 'working-day-calculator',
-    title: { 'zh-tw': '工作天計算：往後、往前數工作天或算兩日期間的工作天', en: 'Working Day Calculator for Taiwan' },
+    title: { 'zh-tw': '工作天計算機（台灣）：自動扣除國定假日', en: 'Taiwan Working Day Calculator: Skips Public Holidays' },
     description: {
       'zh-tw': '依政府行政機關辦公日曆表，算出某天往後或往前第 N 個工作天，或兩個日期之間有幾個工作天；國定假日、補假、調整放假會自動跳過，補班日照算，並列出跳過了哪些日子。日期只在這台裝置計算，離線也能用。',
       en: 'Work out the date N working days after or before a day, or how many working days lie between two dates, on Taiwan’s government agency office calendar. National holidays, substitute days, and adjusted days off are skipped, makeup workdays count, and the days passed over are listed. Everything stays on your device and works offline.',

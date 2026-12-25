@@ -22,7 +22,7 @@ export const productImageWorkbenchDefinition: PublishedToolDefinition = {
   pagePresentation: { showHeadingIcon: false, showLocalProcessingStatement: true, workspace: 'wide' },
   seo: {
     contentKey: 'product-image-workbench',
-    title: { 'zh-tw': '商品圖工作台：本機完成去背、套版與壓縮', en: 'Product Image Workbench: local cutout, layout, and compression' },
+    title: { 'zh-tw': '商品圖工作台：批次去背、加框加 Logo、壓縮', en: 'Product Image Workbench: Batch Cutout, Frame, and Compress' },
     description: { 'zh-tw': '在瀏覽器裡一次把多張商品圖去背、套上背景框版與 Logo、壓縮，在畫布上直接排版，中間結果不必重複匯出匯入，圖片與輸出都不離開裝置。', en: 'Take a batch of product photos through cutout, a background, frame, and Logo layout you arrange on a canvas, and compression in the browser, without exporting and importing between jobs. Images and output never leave your device.' },
     answer: { 'zh-tw': '工作台把三件事串成一次作業，全部在這台裝置上完成：人像去背、套上背景框版與 Logo，以及壓縮檔案大小，每一件都和人像去背、品牌宣傳圖、圖片壓縮的做法相同。勾選要做的事，按一次就依序處理每一張；某一張失敗只影響那一張，可以單獨重試。瀏覽器做不到的那一件會停用並說明。', en: 'The workbench chains three jobs into one pass, all on this device: portrait cutout, your background, frame, and Logo, and compression to a smaller file, each done as in the background remover, the brand promo image, and the image compressor. Tick what to do and one press works through every photo; a failure affects only that photo, which you can retry. A job this browser cannot do is disabled with the reason.' },
   },
