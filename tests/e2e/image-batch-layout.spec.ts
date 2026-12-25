@@ -67,7 +67,8 @@ async function measure(page: Page, panel: string) {
       .flatMap(selector => [...document.querySelectorAll(selector)].map(element => ({ selector, box: element.getBoundingClientRect() })))
       .filter(item => item.box.width > 0)
     const side = box(panel)
-    const strip = list.getBoundingClientRect()
+    // The list bleeds past the strip so its thumbnails line up with the column; the strip's own box is the edge.
+    const strip = box('.image-batch-strip')!
     const besides = !!side && side.left > strip.left + 1 && side.top < strip.bottom
     return {
       pageFits: document.documentElement.scrollWidth <= innerWidth,
