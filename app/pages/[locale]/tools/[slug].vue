@@ -28,6 +28,7 @@ usePageSeo({
   path: computed(() => `/tools/${tool.value.slug}/`),
   title: computed(() => copy(tool.value.seo.title, locale.value)),
   description: computed(() => copy(tool.value.seo.description, locale.value)),
+  image: computed(() => tool.value.slug),
   structuredData: computed(() => buildToolStructuredData(tool.value, locale.value)),
 })
 </script>
@@ -130,5 +131,9 @@ usePageSeo({
       </div>
       <p>{{ copy(tool.localProcessingStatement, locale) }}</p>
     </section>
+
+    <CalendarYearLinks v-if="tool.slug === 'taiwan-calendar'" :locale="locale" />
+
+    <RelatedTools :slug="tool.slug" :locale="locale" />
   </main>
 </template>

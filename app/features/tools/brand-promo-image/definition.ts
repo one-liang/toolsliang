@@ -12,8 +12,8 @@ export const brandPromoImageDefinition: PublishedToolDefinition = {
   pagePresentation: { showHeadingIcon: false, showLocalProcessingStatement: true },
   seo: {
     contentKey: 'brand-promo-image',
-    title: { 'zh-tw': '品牌宣傳圖：本機組合背景、框版與 Logo', en: 'Brand Promo Image: local backgrounds, frames, and Logos' },
-    description: { 'zh-tw': '圖片不離開裝置。加入商品圖、背景、框版與 Logo，拖曳或用數字調整圖層，再下載透明 PNG。', en: 'Keep images on your device. Add a product image, background, frame, and Logo, adjust layers by dragging or with numbers, and download a transparent PNG.' },
+    title: { 'zh-tw': '品牌宣傳圖製作：商品圖加框、加 Logo 與背景', en: 'Brand Promo Image Maker: Add a Frame, Logo, and Background' },
+    description: { 'zh-tw': '免費替商品圖加上背景、框版與 Logo，拖曳或用數字調整位置與大小，再下載透明 PNG。圖片不離開裝置。', en: 'Add a background, frame, and Logo to a product image for free, set position and size by dragging or with numbers, and download a transparent PNG. Images stay on your device.' },
     answer: { 'zh-tw': '加入圖片後，在預覽上拖曳圖層，或用數字調整位置、縮放與上下順序，再下載透明 PNG。第一版只提供背景、框版與 Logo 組合，不含文字或價籤，也不保證符合通路主圖規範。', en: 'Add images, then drag layers on the preview or use numbers to set position, scale, and order, and download a transparent PNG. Version one combines backgrounds, frames, and Logos without text or price tags and makes no marketplace main-image compliance claim.' },
   },
 }

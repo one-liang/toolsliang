@@ -31,7 +31,7 @@ export const rocYearConverterDefinition: PublishedToolDefinition = {
   pagePresentation: { showHeadingIcon: false, showLocalProcessingStatement: true },
   seo: {
     contentKey: 'roc-year-converter',
-    title: { 'zh-tw': '民國西元對照：民國年與西元年換算', en: 'ROC / Gregorian Year Converter' },
+    title: { 'zh-tw': '民國西元對照表：民國年與西元年換算', en: 'Minguo Year Converter: ROC and Gregorian Years' },
     description: {
       'zh-tw': '輸入民國年查西元年，或輸入西元年查民國年；1911 年以前寫成民國前幾年，並附民國元年到今年之後 10 年的對照表。年份只在這台裝置換算，離線也能用。',
       en: 'Enter an ROC year to get the Gregorian year, or the other way round; years before 1912 are counted before the ROC era, with a table from ROC year 1 to ten years after this one. Everything stays on your device and works offline.',

@@ -1505,5 +1505,31 @@ button.pdf-signature__thumb:disabled { opacity: .55; cursor: not-allowed; }
 .signature-pad__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
 .signature-pad__clear { margin-right: auto; }
 
+/* Links onward from a tool page, server-rendered outside its workspace. */
+.related-tools { margin-top: 32px; }
+.related-tools h2 { margin: 0 0 12px; font-size: var(--font-size-xl); line-height: 1.35; letter-spacing: -.02em; }
+.related-tools__grid { display: grid; gap: 8px; }
+@media (min-width: 768px) { .related-tools__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } }
+
+/* The public page of one calendar year (ADR-0027). Its cards hold a title, a line and the data itself. */
+.calendar-year-page .tool-contract > h2 { margin: 0 0 8px; font-size: var(--font-size-xl); line-height: 1.35; letter-spacing: -.02em; }
+.calendar-year-page .tool-contract > p { max-width: 72ch; margin: 0 0 12px; color: var(--color-muted-foreground); }
+.calendar-year-table { width: 100%; border-spacing: 0; font-size: var(--font-size-md); font-variant-numeric: tabular-nums; }
+.calendar-year-table :is(th, td) { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--color-border-subtle); text-align: left; vertical-align: top; line-height: 1.5; }
+.calendar-year-table__unbroken, .calendar-year-table thead th { white-space: nowrap; }
+.calendar-year-table thead th { color: var(--color-muted-foreground); font-size: var(--font-size-xs); font-weight: 800; }
+.calendar-year-table tbody th { font-weight: 700; }
+.calendar-year-table tbody tr:last-child :is(th, td) { padding-bottom: 0; border-bottom: 0; }
+.calendar-year-makeup { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 0; padding: 0; list-style: none; font-weight: 700; }
+.calendar-day--static { cursor: default; }
+.calendar-year-page__tools { max-width: 72ch; margin: 16px 0 0; text-wrap: pretty; }
+.calendar-year-page__tools a { color: var(--color-primary-strong); text-decoration: underline; text-underline-offset: 3px; }
+.calendar-year-links ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.calendar-year-links a { display: inline-flex; min-height: var(--control-height); align-items: center; padding: 0 16px; border: var(--rule) solid var(--color-border); border-radius: var(--radius-full); background: var(--color-surface); font-size: var(--font-size-md); font-weight: 700; }
+.calendar-year-links a[aria-current="page"] { background: var(--color-primary); color: var(--color-primary-foreground); }
+@media (hover: hover) { .calendar-year-links a:hover { background: var(--color-surface-hover); color: var(--color-primary-foreground); } }
+
 /* Chinese lead copy breaks at punctuation, never inside a phrase; an over-long phrase still wraps. */
 :is(.workspace-heading, .tool-heading__copy, .category-panel__header, .section-heading, .tool-section-heading) :is(h1, h2, h3, p), .tool-card__description, .saved-tool__description { word-break: keep-all; overflow-wrap: anywhere; }
+/* A year's summary is several sentences with dates in them, so it wraps like body text. */
+.calendar-year-page .tool-heading__copy p { word-break: normal; }

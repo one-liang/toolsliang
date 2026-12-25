@@ -1,3 +1,4 @@
+import { shareImageSize, shareImageUrl } from '@/features/shell/share-image'
 import { siteOrigin, type LocaleCode } from '@/features/tools/catalog'
 
 export function usePageSeo(options: {
@@ -5,10 +6,14 @@ export function usePageSeo(options: {
   path: string | Ref<string>
   title: string | Ref<string>
   description: string | Ref<string>
+  /** The share image's name; the site's own when a page has none. */
+  image?: string | Ref<string>
   structuredData?: ComputedRef<Record<string, unknown>>
 }) {
   const resolvedPath = computed(() => unref(options.path))
   const canonical = computed(() => `${siteOrigin}/${options.locale.value}${resolvedPath.value}`)
+
+  const image = computed(() => shareImageUrl(options.locale.value, unref(options.image)))
 
   useSeoMeta({
     title: () => unref(options.title),
@@ -20,7 +25,13 @@ export function usePageSeo(options: {
     ogType: 'website',
     ogLocale: () => options.locale.value === 'en' ? 'en' : 'zh_TW',
     ogLocaleAlternate: () => options.locale.value === 'en' ? 'zh_TW' : 'en',
-    twitterCard: 'summary',
+    ogImage: image,
+    ogImageType: 'image/png',
+    ogImageWidth: shareImageSize.width,
+    ogImageHeight: shareImageSize.height,
+    ogImageAlt: () => unref(options.title),
+    twitterCard: 'summary_large_image',
+    twitterImage: image,
   })
 
   useHead(() => ({

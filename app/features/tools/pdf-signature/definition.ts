@@ -49,12 +49,12 @@ export const pdfSignatureDefinition: PublishedToolDefinition = {
   seo: {
     contentKey: 'pdf-signature',
     title: {
-      'zh-tw': 'PDF 手寫簽名：在瀏覽器本機簽名並下載新檔',
-      en: 'PDF Handwritten Signature: sign locally in your browser',
+      'zh-tw': 'PDF 簽名線上免費：手寫簽名，不用上傳檔案',
+      en: 'Sign a PDF by Hand for Free, Without Uploading It',
     },
     description: {
-      'zh-tw': 'PDF 不離開裝置。在瀏覽器本機手寫、輸入或匯入透明簽名，放到任何一頁後下載新檔；密碼保護的檔案也能開啟，密碼只在裝置上使用。這不是憑證式數位簽章。',
-      en: 'Keep the PDF on your device. Draw, type, or import a transparent signature in your browser, place it on any page, and download a new file. Password-protected files open too, with the password used only on your device. This is not a certificate-based digital signature.',
+      'zh-tw': '免費在 PDF 上手寫、輸入或匯入透明簽名，放到任何一頁後下載新檔。PDF 不離開裝置；密碼保護的檔案也能開啟，密碼只在裝置上使用。這不是憑證式數位簽章。',
+      en: 'Draw, type, or import a transparent signature, place it on any page of your PDF, and download a new file for free. The PDF stays on your device; password-protected files open too, with the password used only there. This is not a certificate-based digital signature.',
     },
     answer: {
       'zh-tw': '選擇 PDF 後，頁面會出現在預覽裡，你可以用滑鼠、觸控或鍵盤把手寫簽名放到任何一頁，再下載加上簽名的新檔。這個工具把你的手寫簽名放到 PDF 頁面上，它不是憑證式數位簽章，也不保證任何法律效力。工具不會驗證簽署人身分，也不會留下任何可供第三方查核的紀錄。沒有簽名的頁面會保持原樣。',

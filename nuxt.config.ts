@@ -5,6 +5,7 @@ import { offlineRoutes, storageRoutes } from './app/features/pwa/cache-policy'
 import { manifestPaths } from './app/features/pwa/manifest'
 import { themeBootstrapScript } from './app/features/shell/theme'
 import { getPublicPageRoutes, getPublicToolRoutes, getWithdrawnToolRedirects } from './app/features/tools/catalog'
+import { getCalendarYearRoutes } from './app/features/tools/taiwan-calendar/domain/year-pages'
 
 const pagesDemo = process.env.NUXT_PAGES_DEMO === 'true'
 const baseURL = process.env.NUXT_APP_BASE_URL || '/'
@@ -52,10 +53,12 @@ export default defineNuxtConfig({
       routes: [
         ...getPublicPageRoutes(),
         ...getPublicToolRoutes(),
+        ...getCalendarYearRoutes(),
         ...offlineRoutes(),
         ...storageRoutes(),
         ...manifestPaths(),
         '/sitemap.xml',
+        '/robots.txt',
         // A static host has no server to send the redirect, so the demo writes
         // each one out as a page that forwards on load. The Workers build leaves
         // them to the server: a prerendered file would be served as a 200 ahead

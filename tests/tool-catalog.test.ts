@@ -98,7 +98,7 @@ describe('tool catalog', () => {
       },
       seo: {
         contentKey: 'ntd-uppercase',
-        title: { 'zh-tw': '新臺幣國字大寫', en: 'NTD Uppercase' },
+        title: { 'zh-tw': '數字轉國字大寫：新台幣與支票金額', en: 'NTD Amount in Chinese Words: Cheques and Accounting' },
       },
     })
     expect(tool.contentReview, '換寫規則的來源必須沿用 T10 鎖定的審閱結果').toBe(ntdContentReview)

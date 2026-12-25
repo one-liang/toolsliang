@@ -110,7 +110,7 @@ test('工具開啟即可操作，作法與界線集中在下方常見問題', as
   const response = await gotoTool(page)
   expect(response?.ok(), `${TOOL_ROUTE} 應成功載入`).toBe(true)
 
-  await expect(page).toHaveTitle(/抽籤與輪盤/)
+  await expect(page).toHaveTitle(/線上抽籤轉盤/)
   await expect(page.getByRole('heading', { level: 1, name: '抽籤與輪盤' })).toBeVisible()
   await expect(page.locator('body'), '#83：名稱不再使用「本機」').not.toContainText('本機抽選')
   await expect(page.getByRole('radio', { name: '保留重複（各佔一個機會）' })).toBeChecked()

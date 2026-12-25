@@ -225,10 +225,10 @@ const registeredTools: ToolDefinition[] = [
     },
     seo: {
       contentKey: 'bmi-calculator',
-      title: { 'zh-tw': 'BMI 計算', en: 'BMI Calculator' },
+      title: { 'zh-tw': 'BMI 計算機：成人標準與正常值', en: 'BMI Calculator: Taiwan’s Adult Standard and Ranges' },
       description: {
-        'zh-tw': '在瀏覽器依身高與體重計算成人 BMI，對照國民健康署分級，身高體重不離開裝置。',
-        en: 'Calculate adult BMI from height and weight in your browser, with Taiwan\'s official categories and no data leaving your device.',
+        'zh-tw': '輸入身高體重，馬上算出 BMI，並對照國民健康署的成人標準：過輕、健康體重、過重或肥胖。免費、免註冊，身高體重不離開裝置。',
+        en: 'Enter height and weight to get an adult BMI at once, read against Taiwan’s official ranges for underweight, healthy weight, overweight, and obesity. Free, no sign-up, and nothing leaves your device.',
       },
       answer: {
         'zh-tw': 'BMI ＝ 體重（公斤）÷ 身高（公尺）÷ 身高（公尺），結果對照國民健康署成人健康體位標準。它只是體位篩檢的參考，不是醫療診斷，也不適用未滿 18 歲或懷孕期間。',
@@ -272,10 +272,10 @@ const registeredTools: ToolDefinition[] = [
     },
     seo: {
       contentKey: 'ntd-uppercase',
-      title: { 'zh-tw': '新臺幣國字大寫', en: 'NTD Uppercase' },
+      title: { 'zh-tw': '數字轉國字大寫：新台幣與支票金額', en: 'NTD Amount in Chinese Words: Cheques and Accounting' },
       description: {
-        'zh-tw': '在瀏覽器將新臺幣金額寫成國字大寫，可選一般會計、支票填寫參考或國庫付款憑單規則，金額與結果不離開裝置。',
-        en: 'Write New Taiwan dollar amounts in formal Chinese in your browser, using accounting, cheque-reference, or treasury-voucher rules, with nothing leaving your device.',
+        'zh-tw': '輸入數字金額，轉成新臺幣國字大寫（壹、貳、參），可選一般會計、支票填寫參考或國庫付款憑單的寫法。免費、免註冊，金額與結果不離開裝置。',
+        en: 'Turn a New Taiwan dollar amount into formal Chinese numerals (壹, 貳, 參), using accounting, cheque-reference, or treasury-voucher rules. Free, no sign-up, and nothing leaves your device.',
       },
       answer: {
         'zh-tw': '先選一般會計、支票填寫參考或國庫付款憑單，再輸入金額，工具會依該用途的規則寫出國字大寫，並附上可逐字核對的數字金額。結果只是寫法參考，不是法律或會計審查；票據上的文字與數字不符時以文字為準，填寫後請再核對一次。',
@@ -319,7 +319,7 @@ const registeredTools: ToolDefinition[] = [
     },
     seo: {
       contentKey: 'random-picker',
-      title: { 'zh-tw': '抽籤與輪盤', en: 'Random Draw & Wheel' },
+      title: { 'zh-tw': '線上抽籤轉盤：貼上名單就能抽', en: 'Random Name Picker Wheel: Paste a List and Draw' },
       description: {
         'zh-tw': '貼上名單就能抽籤，每個名字機會一樣；可抽一名或多名，用名單或輪盤呈現。名單與結果不離開裝置，也不會被保存。',
         en: 'Paste a list and draw names with equal chances, one or several, shown as a list or a wheel. Nothing leaves your device and nothing is stored.',
@@ -365,10 +365,10 @@ const registeredTools: ToolDefinition[] = [
     },
     seo: {
       contentKey: 'taiwan-calendar',
-      title: { 'zh-tw': '台灣行事曆', en: 'Taiwan Calendar' },
+      title: { 'zh-tw': '台灣行事曆：國定假日、連假、農曆與節氣', en: 'Taiwan Calendar: Public Holidays, Lunar Dates, Solar Terms' },
       description: {
-        'zh-tw': '在瀏覽器查台灣的西元與民國日期、農曆、節氣、國定放假日與補班日，每一年都標出採用的官方資料版本，離線也能看。',
-        en: 'Look up Taiwan\'s Gregorian and ROC dates, lunar dates, solar terms, national holidays, and makeup workdays in your browser, with the official dataset edition shown for every year, offline included.',
+        'zh-tw': '查台灣的國定假日、補假、補班日、農曆與節氣，附民國年，可看單月或整年，每一年都標出採用的官方資料版本。免費，離線也能看。',
+        en: 'Look up Taiwan’s public holidays, substitute days off, makeup workdays, lunar dates, and solar terms with ROC years, by month or for the whole year, with the official dataset edition shown for every year. Free, offline included.',
       },
       answer: {
         'zh-tw': '放假日與補班日採用行政院人事行政總處公告的政府行政機關辦公日曆表，農曆與節氣採用中央氣象署的日曆資料表；兩份資料都已跟著網站一起提供，並標出採用的版本。主管機關尚未公告的年度會直說尚未公告，不自行推算。',
@@ -562,9 +562,8 @@ export function getPublicToolRoutes() {
 }
 
 /**
- * Localized pages that are not a single tool. Prerendering and the sitemap read
- * the same list so an indexable route can never exist without server-rendered
- * metadata, or vice versa.
+ * Localized pages that are not a single tool, as prerendering reads them. Which
+ * of them a search engine is invited to index is decided in `sitemap.ts`.
  */
 export function getPublicPageRoutes() {
   return supportedLocales.flatMap(locale => [

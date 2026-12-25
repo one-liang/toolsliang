@@ -285,8 +285,8 @@ export const taiwanCalendarFaq: ToolFaqEntry[] = [
   {
     heading: { 'zh-tw': '我的行程會被上傳嗎？', en: 'Are my events uploaded?' },
     body: {
-      'zh-tw': '這個工具不接受任何個人行程，所以沒有可以上傳的東西。年份與選到的日期只留在這個瀏覽器分頁裡，不會寫進網址、不會被保存，也不會送到 toolsliang 或第三方服務；行事曆資料已經跟著網站一起提供，開啟頁面後不會再向任何來源查詢。',
-      en: 'The tool accepts no personal event, so there is nothing to upload. The year and the day you select stay in this browser tab: they are never written into the URL, stored, or sent to toolsliang or a third-party service. The calendar data ships with the site, so opening the page asks no source for anything.',
+      'zh-tw': '這個工具不接受任何個人行程，所以沒有可以上傳的東西。你在行事曆上選的年份與日期只留在這個瀏覽器分頁裡，不會寫進網址、不會被保存，也不會送到 toolsliang 或第三方服務；行事曆資料已經跟著網站一起提供，開啟頁面後不會再向任何來源查詢。',
+      en: 'The tool accepts no personal event, so there is nothing to upload. The year and the day you select on the calendar stay in this browser tab: they are never written into the URL, stored, or sent to toolsliang or a third-party service. The calendar data ships with the site, so opening the page asks no source for anything.',
     },
   },
 ]
