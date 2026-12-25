@@ -12,8 +12,8 @@ export const imageCompressorDefinition: PublishedToolDefinition = {
   pagePresentation: { showHeadingIcon: false, showLocalProcessingStatement: true, workspace: 'wide' },
   seo: {
     contentKey: 'image-compressor',
-    title: { 'zh-tw': '圖片壓縮：本機壓縮 JPEG、PNG、WebP，維持原尺寸', en: 'Image Compressor: compress JPEG, PNG, and WebP locally' },
-    description: { 'zh-tw': '圖片不離開裝置。一次壓縮一張或多張 JPEG、PNG、WebP 並維持原尺寸，比較預覽與大小後逐張或打包下載；不支援 HEIC／HEIF。', en: 'Keep images on your device. Compress one or many JPEG, PNG, and WebP images at a recommended quality without resizing, compare previews and sizes, then download them one by one or as a ZIP. HEIC/HEIF is not supported.' },
+    title: { 'zh-tw': '圖片壓縮：JPG、PNG、WebP 批次壓縮，不用上傳', en: 'Image Compressor: JPEG, PNG, and WebP Without Uploading' },
+    description: { 'zh-tw': '免費壓縮 JPG（JPEG）、PNG、WebP，一次一張或多張，尺寸不變，可比較前後畫質與檔案大小再下載。圖片不離開裝置；不支援 HEIC／HEIF。', en: 'Compress JPEG, PNG, and WebP images for free, one or many at a time, without resizing. Compare quality and file size before you download. Images stay on your device; HEIC/HEIF is not supported.' },
     answer: { 'zh-tw': 'JPEG 與 WebP 會以建議品質 80 重新壓縮，畫質略降換取較小的檔案，圖片尺寸不變；PNG 則減少到最多 256 種顏色，保留透明背景。格式不變時，輸出不會比原檔大；換格式時請先比較大小再下載。輸出不帶原圖的拍攝資訊與位置，原檔請自行保留。', en: 'JPEG and WebP are recompressed at a recommended quality of 80, trading a little detail for a smaller file, and keep their dimensions; PNG is reduced to at most 256 colours and keeps its transparency. With the same format, the output is never larger than the original; compare sizes before downloading when you switch formats. The output leaves out the original’s shooting details and location, so keep your originals.' },
   },
 }

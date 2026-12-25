@@ -128,6 +128,9 @@ Nuxt 4 公開內容採 SSR/prerender，工具內容只在瀏覽器處理；工�
 - Landing Page emits `WebSite` structured data and a discoverable local-search interaction description without implying server search. Tool pages emit `WebApplication` and `BreadcrumbList`. `FAQPage` is used only when the same localized questions and answers are visible. Do not fabricate ratings, prices, review counts, claims, or platform approvals.
 - Each tool content record contains localized concise answer, what it does, how it works, input/output, privacy boundary, limitations, steps, FAQ, source links where the claim changes over time, source edition, and review date. This visible content is the single source for SEO, AEO, and GEO summaries.
 - Taiwan holidays, workday adjustments, health categories, document wording, and marketplace presets require authoritative primary sources and explicit effective dates. Changing claims are versioned and can be withdrawn without changing the stable tool slug.
+- Titles, descriptions, and FAQ may use the words people search for, while the product name stays as `CONTEXT.md` defines it. A search phrase is never used when it would mislead, for example calling a handwritten PDF signature a digital signature.
+- Every indexable page declares a 1200×630 share image that shows what the page does. Every tool page links to related published tools in server-rendered HTML, outside the capability-gated workspace.
+- `/robots.txt` allows crawling and names the sitemap. The sitemap lists only indexable pages; the Design System Page is a project reference, stays `noindex`, and is left out.
 - Generated output, user input, common tools, or local assets never become indexable URLs. No user content is embedded in structured data or server-rendered HTML.
 
 ### 10. Cloudflare Workers and environment isolation
@@ -148,8 +151,8 @@ Nuxt 4 公開內容採 SSR/prerender，工具內容只在瀏覽器處理；工�
 - Heavy modules are route-lazy and worker-lazy. No background-removal model, PDF engine, office engine, or image workbench code enters Landing Page or lightweight tool chunks. Main-thread tasks should remain under 50 ms; progress UI must become visible within 250 ms of starting preparation.
 - Capability checks consider API availability, cross-origin isolation if required, storage quota, estimated memory, input type, dimensions/pages/items, and cached asset version. Unsupported cases fail before destructive work with a bilingual alternative that does not recommend uploading to another service.
 - Validate file signatures and decoded content rather than extension alone. Define per-tool item, byte, pixel, and page limits; reject decompression bombs and unreasonable dimensions. Revoke Blob URLs, terminate workers, clear canvases/buffers, and dispose models after use.
-- Apply a restrictive CSP, same-origin static assets, Trusted Types where supported, dependency lockfile review, license/model provenance review, no runtime `eval`, no remote scripts, no third-party font CDN, and no HTML/SVG execution from user files. Uploaded-looking content is never inserted as unsanitized HTML.
-- Production analytics is limited to Google Search Console and Cloudflare Web Analytics without user-level tracking. No session replay, advertising identifiers, tool input, filenames, values, output, search queries, or error payloads. Any future completion telemetry requires a new allowlist decision.
+- Apply a restrictive CSP, same-origin static assets, Trusted Types where supported, dependency lockfile review, license/model provenance review, no runtime `eval`, no remote scripts other than the advertising script ADR-0026 permits once its conditions are met, no third-party font CDN, and no HTML/SVG execution from user files. Uploaded-looking content is never inserted as unsanitized HTML.
+- Production analytics is limited to Google Search Console and Cloudflare Web Analytics without user-level tracking. No session replay, advertising identifiers, tool input, filenames, values, output, search queries, or error payloads. Any future completion telemetry requires a new allowlist decision. Non-personalized advertising follows ADR-0026 and is absent until that code is merged.
 
 ### 12. Tool specifications
 
@@ -215,7 +218,7 @@ Nuxt 4 公開內容採 SSR/prerender，工具內容只在瀏覽器處理；工�
 - **User story and non-goals:** A user views a year with Gregorian date, ROC year, lunar date, solar terms, national holidays, and officially adjusted workdays. It does not predict future government decisions or claim unofficial school/company schedules.
 - **Local boundary:** Selected year and filters may be interface state; no personal event is required or sent. Downloaded calendar datasets are public versioned assets, not tool content.
 - **Module and interface:** A calendar domain combines a deterministic Gregorian/ROC layer, reviewed lunar/solar-term library or dataset, and a versioned official-day registry. Every annotation carries type, source edition, effective date, and confidence/status. Years without published official data are clearly marked.
-- **Route and slug:** `/{locale}/tools/taiwan-calendar/` with crawlable year views using a safe path or canonical query policy defined in implementation; stable tool slug `taiwan-calendar`.
+- **Route and slug:** `/{locale}/tools/taiwan-calendar/` for the interactive calendar, whose year stays out of the URL; stable tool slug `taiwan-calendar`. Each announced year also has a prerendered page at the four-digit year below that path (ADR-0027).
 - **Bilingual content:** `台灣行事曆` / `Taiwan Calendar`; labels distinguish `國定放假日`, `補班日/調整上班日`, lunar date, and solar term. English retains Taiwan-specific terms with short explanations.
 - **SEO/AEO/GEO:** Annual pages may be indexed only when complete, source-versioned, and canonical. Visible answers cite the responsible Taiwan authority and dataset publication/review date; structured data must not imply events beyond the source.
 - **Errors, cancellation, progress, capability:** Offline uncached years show download requirement; unavailable/future official data shows unknown rather than guessing. Dataset preparation is cancellable; lightweight year/filter changes are immediate.
@@ -384,7 +387,7 @@ Nuxt 4 公開內容採 SSR/prerender，工具內容只在瀏覽器處理；工�
 
 - Production deployment, DNS/data cutover, or bypassing human approval.
 - Losing prototype variants/switcher/query, hand-drawn direction, pointer effects, card shadows, or a light-theme black sidebar.
-- Cloud/third-party processing or storage of tool content; content-bearing analytics/errors; session replay, ads, or user-level tracking.
+- Cloud/third-party processing or storage of tool content; content-bearing analytics/errors; session replay, personalized ads, or user-level tracking. Non-personalized ads follow ADR-0026.
 - Mandatory accounts, billing, subscription enforcement, or using PRO to restrict anonymous access.
 - Cloud sync of local assets, calendars, signatures, frames, Logos, templates, content, history, or workbench projects.
 - Final Landing campaign art, promo text/price tags/generative backgrounds, and claims that promotional output is compliant.
