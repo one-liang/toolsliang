@@ -1,15 +1,18 @@
 import tailwindcss from '@tailwindcss/vite'
 import { join } from 'node:path'
 import { buildServiceWorker } from './scripts/build-service-worker.mjs'
+import { writeCloudflareAssets } from './scripts/cloudflare-assets'
+import { deployTarget } from './app/features/deploy/environment'
 import { offlineRoutes, storageRoutes } from './app/features/pwa/cache-policy'
 import { manifestPaths } from './app/features/pwa/manifest'
 import { themeBootstrapScript } from './app/features/shell/theme'
-import { getPublicPageRoutes, getPublicToolRoutes, getWithdrawnToolRedirects } from './app/features/tools/catalog'
+import { getPublicPageRoutes, getPublicToolRoutes, getWithdrawnToolRedirects, supportedLocales } from './app/features/tools/catalog'
 import { getCalendarYearRoutes } from './app/features/tools/taiwan-calendar/domain/year-pages'
 
 const pagesDemo = process.env.NUXT_PAGES_DEMO === 'true'
 const baseURL = process.env.NUXT_APP_BASE_URL || '/'
 const withdrawnToolRedirects = getWithdrawnToolRedirects()
+const notFoundRoutes = supportedLocales.map(locale => `/${locale}/not-found/`)
 
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
@@ -21,6 +24,8 @@ export default defineNuxtConfig({
     define: {
       'process.env.NUXT_APP_BASE_URL': JSON.stringify(baseURL),
       'process.env.NUXT_PAGES_DEMO': JSON.stringify(String(pagesDemo)),
+      'process.env.NUXT_DEPLOY_ENVIRONMENT': JSON.stringify(deployTarget.environment),
+      'process.env.NUXT_SITE_ORIGIN': JSON.stringify(deployTarget.siteOrigin),
     },
     /**
      * Workers are emitted as ES modules so the one that loads its inference
@@ -42,12 +47,18 @@ export default defineNuxtConfig({
    * A withdrawn tool page answers with a permanent redirect from the server, so
    * a bookmark or search result lands on its successor instead of a 404. Nitro
    * sends the target as written, without the app base, so the base is added
-   * here.
+   * here. On Cloudflare the same list is written to `_redirects` instead.
+   *
+   * The 404 page answers for any address, so it is sent without the app: a
+   * hydrated page would replace the address the visitor typed with its own.
    */
-  routeRules: Object.fromEntries(withdrawnToolRedirects.map(({ from, to }) => [
-    from,
-    { redirect: { to: `${baseURL.replace(/\/$/, '')}${to}`, statusCode: 301 } },
-  ])),
+  routeRules: Object.fromEntries([
+    ...withdrawnToolRedirects.map(({ from, to }) => [
+      from,
+      { redirect: { to: `${baseURL.replace(/\/$/, '')}${to}`, statusCode: 301 } },
+    ]),
+    ...notFoundRoutes.map(route => [route, { noScripts: true }]),
+  ]),
   nitro: {
     prerender: {
       routes: [
@@ -60,10 +71,10 @@ export default defineNuxtConfig({
         '/sitemap.xml',
         '/robots.txt',
         // A static host has no server to send the redirect, so the demo writes
-        // each one out as a page that forwards on load. The Workers build leaves
-        // them to the server: a prerendered file would be served as a 200 ahead
-        // of the Worker and shadow the real 301.
-        ...(pagesDemo ? withdrawnToolRedirects.map(({ from }) => from) : []),
+        // each one out as a page that forwards on load. The Cloudflare build
+        // answers them with a real 301 from `_redirects`, and turns the 404
+        // pages into the `404.html` of each language.
+        ...(pagesDemo ? withdrawnToolRedirects.map(({ from }) => from) : notFoundRoutes),
       ],
     },
   },
@@ -76,6 +87,18 @@ export default defineNuxtConfig({
     'nitro:build:public-assets': async (nitro) => {
       const buildId = nitro.options.runtimeConfig?.app?.buildId ?? 'local'
       await buildServiceWorker(join(nitro.options.output.publicDir, 'sw.js'), buildId)
+    },
+    /** Runs last, once every page exists and Nitro has written its own cache rules. */
+    'nitro:init': (nitro) => {
+      if (!nitro.options.preset.startsWith('cloudflare')) return
+      nitro.hooks.hook('compiled', () => writeCloudflareAssets({
+        publicDir: nitro.options.output.publicDir,
+        recordFile: join(nitro.options.output.dir, 'deploy-build.json'),
+        target: deployTarget,
+        commit: process.env.GITHUB_SHA ?? 'local',
+        locales: supportedLocales,
+        withdrawn: withdrawnToolRedirects,
+      }))
     },
   },
   app: {

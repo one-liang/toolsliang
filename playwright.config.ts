@@ -15,7 +15,8 @@ export default defineConfig({
     trace: 'retain-on-failure',
   },
   webServer: {
-    command: 'npm run preview -- --host=127.0.0.1 --port=4173',
+    // The same files, headers, redirects and 404 pages Cloudflare will serve.
+    command: 'npm run preview',
     url: 'http://127.0.0.1:4173/zh-tw/tools/ntd-uppercase/',
     reuseExistingServer: false,
     timeout: 120_000,

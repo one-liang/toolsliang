@@ -1,0 +1,37 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // 網站只有靜態檔案，沒有 Worker 程式（ADR-0028）。標頭、轉址與 404 頁由
+  // scripts/cloudflare-assets.ts 在建置時寫進 .output/public。
+  // 這一層只給本機的 wrangler dev 使用；部署一律指定 --env。
+  "name": "toolsliang-local",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": ".output/public",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "env": {
+    "preview": {
+      "name": "toolsliang-preview",
+      "workers_dev": true,
+      "preview_urls": true
+    },
+    "staging": {
+      "name": "toolsliang-staging",
+      "workers_dev": true,
+      "preview_urls": false
+    },
+    "release-candidate": {
+      "name": "toolsliang-release-candidate",
+      "workers_dev": true,
+      "preview_urls": false
+    },
+    // 正式站只從正式網域提供，不留下可被收錄的 workers.dev 分身。
+    "production": {
+      "name": "toolsliang",
+      "workers_dev": false,
+      "preview_urls": false,
+      "routes": [{ "pattern": "toolsliang.com", "custom_domain": true }]
+    }
+  }
+}

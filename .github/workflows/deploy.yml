@@ -1,0 +1,110 @@
+name: Cloudflare 部署
+
+# develop → staging、release/* → release-candidate、main → production（ADR-0009）。
+# 尚未設定 repository variable CLOUDFLARE_WORKERS_SUBDOMAIN 時只跑品質閘門，不部署。
+# 設定步驟見 docs/DEPLOYMENT.md。
+on:
+  push:
+    branches: [develop, 'release/**', main]
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: 品質閘門
+    uses: ./.github/workflows/quality.yml
+
+  # 建置不接觸任何 secret；部署 job 只上傳這裡產出的檔案，不重新建置。
+  build:
+    name: 建置
+    needs: quality
+    if: vars.CLOUDFLARE_WORKERS_SUBDOMAIN != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      environment: ${{ steps.target.outputs.environment }}
+      origin: ${{ steps.target.outputs.origin }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24.15.0
+          cache: npm
+
+      - name: 決定部署環境
+        id: target
+        env:
+          SUBDOMAIN: ${{ vars.CLOUDFLARE_WORKERS_SUBDOMAIN }}
+        run: |
+          case "$GITHUB_REF_NAME" in
+            main) environment=production; origin=https://toolsliang.com ;;
+            develop) environment=staging; origin="https://toolsliang-staging.$SUBDOMAIN.workers.dev" ;;
+            release/*) environment=release-candidate; origin="https://toolsliang-release-candidate.$SUBDOMAIN.workers.dev" ;;
+            *) echo "::error::沒有對應的部署環境：$GITHUB_REF_NAME"; exit 1 ;;
+          esac
+          echo "environment=$environment" >> "$GITHUB_OUTPUT"
+          echo "origin=$origin" >> "$GITHUB_OUTPUT"
+
+      # GitHub 會自動建立不存在的 environment，而且不帶任何保護，所以先確認核准人已設定。
+      - name: 確認正式站需要人工核准
+        if: steps.target.outputs.environment == 'production'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          reviewers=$(gh api "repos/$GITHUB_REPOSITORY/environments/production" \
+            --jq '[.protection_rules[] | select(.type == "required_reviewers") | .reviewers[]] | length' || echo 0)
+          if ! [ "$reviewers" -gt 0 ] 2>/dev/null; then
+            echo '::error::production environment 沒有設定 Required reviewers，停止部署'
+            exit 1
+          fi
+
+      - run: npm ci
+      - run: npm run build
+        env:
+          NUXT_DEPLOY_ENVIRONMENT: ${{ steps.target.outputs.environment }}
+          NUXT_SITE_ORIGIN: ${{ steps.target.outputs.origin }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site-${{ github.sha }}
+          path: |
+            .output/public
+            .output/deploy-build.json
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30
+
+  deploy:
+    name: 部署到 ${{ needs.build.outputs.environment }}
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: ${{ needs.build.outputs.environment }}
+      url: ${{ needs.build.outputs.origin }}
+    concurrency:
+      group: deploy-${{ needs.build.outputs.environment }}
+      cancel-in-progress: false
+    env:
+      ENVIRONMENT: ${{ needs.build.outputs.environment }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24.15.0
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          name: site-${{ github.sha }}
+          path: .output
+      - name: 確認檔案是為這個環境與 commit 建置
+        run: node scripts/check-deploy-build.mjs "$ENVIRONMENT" "$GITHUB_SHA"
+      - name: 部署
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx wrangler deploy --env "$ENVIRONMENT" --message "$GITHUB_REF_NAME ${GITHUB_SHA::12}"
