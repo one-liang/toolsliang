@@ -1,0 +1,46 @@
+name: 功能預覽
+
+# 每個 Pull Request 一個 noindex 的預覽網址。尚未設定 CLOUDFLARE_WORKERS_SUBDOMAIN
+# 時不執行；來自 fork 的 PR 拿不到 secret，也不執行。
+on:
+  pull_request:
+    branches: [develop, main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    if: vars.CLOUDFLARE_WORKERS_SUBDOMAIN != '' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: preview
+      url: ${{ steps.preview.outputs.url }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24.15.0
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+        env:
+          NUXT_DEPLOY_ENVIRONMENT: preview
+          NUXT_SITE_ORIGIN: https://toolsliang-preview.${{ vars.CLOUDFLARE_WORKERS_SUBDOMAIN }}.workers.dev
+      - run: node scripts/check-deploy-build.mjs preview "$GITHUB_SHA"
+      - name: 發布預覽
+        id: preview
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          PREVIEW_NAME: pr-${{ github.event.pull_request.number }}
+        run: |
+          set -o pipefail
+          url=$(npx wrangler preview --env preview --name "$PREVIEW_NAME" --json | jq -er '.preview.urls[0]')
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "預覽網址：$url" >> "$GITHUB_STEP_SUMMARY"
