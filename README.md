@@ -7,6 +7,7 @@
 - [專案語言與核心概念](./CONTEXT.md)
 - [架構決策紀錄](./docs/adr/)
 - [Git Flow 與協作規範](./docs/GIT_FLOW.md)
+- [Cloudflare 部署](./docs/DEPLOYMENT.md)
 - [正式 Design System](./design-system/toolsliang/MASTER.md)
 - [工具平台基礎規格](./docs/specs/001-tool-platform-foundation.md)
 - [下一階段 tickets](./docs/tickets/tool-platform-backlog.md)
