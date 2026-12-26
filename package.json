@@ -3,12 +3,12 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "build": "nuxt build",
+    "build": "nuxt build --preset cloudflare_module",
     "dev": "nuxt dev",
     "generate:demo": "NUXT_PAGES_DEMO=true NUXT_APP_BASE_URL=/toolsliang/ nuxt generate",
     "lint": "eslint .",
     "prepare": "nuxt prepare",
-    "preview": "nuxt preview",
+    "preview": "wrangler dev --ip 127.0.0.1 --port 4173",
     "quality": "npm run lint && npm run typecheck && npm run test:unit && npm run test:e2e",
     "test": "npm run test:unit",
     "test:e2e": "npm run build && playwright test",
@@ -46,6 +46,7 @@
     "tailwindcss": "^4.0.0",
     "typescript": "^5.7.0",
     "vitest": "^4.0.0",
-    "vue-tsc": "^3.3.11"
+    "vue-tsc": "^3.3.11",
+    "wrangler": "^4.177.0"
   }
 }
