@@ -3,8 +3,8 @@ name: 前端品質閘門
 on:
   pull_request:
     branches: [develop, main]
-  push:
-    branches: [develop]
+  # develop、release/* 與 main 的推送由 deploy.yml 呼叫，部署才能以這裡的結果為前提。
+  workflow_call:
 
 permissions:
   contents: read

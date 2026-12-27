@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
-import { gotoHydrated, waitForHydration } from './support/hydration'
+import { gotoHydrated, reloadHydrated, waitForHydration } from './support/hydration'
 import { inspectNetworkRequest } from './support/privacy-boundary'
 
 const TOOL_ROUTE = '/zh-tw/tools/ntd-uppercase/'
@@ -93,8 +93,7 @@ test('匿名收藏後，側邊欄與常用工具檢視同步，重新載入仍�
   expect(await readSavedRecord(page)).toEqual({ version: 1, slugs: ['ntd-uppercase'] })
 
   await settleBeforeLeaving(page)
-  await page.reload({ waitUntil: 'domcontentloaded' })
-  await waitForHydration(page)
+  await reloadHydrated(page)
   await expect(savedToggle(page), '重新載入後仍需是已收藏狀態').toHaveAttribute('aria-pressed', 'true')
   await expect(page.locator('.sidebar-saved__link')).toHaveCount(1)
 

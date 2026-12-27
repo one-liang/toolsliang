@@ -1,3 +1,4 @@
+import { deployTarget } from '../deploy/environment'
 import { brandPromoImageDefinition } from './brand-promo-image/definition'
 import { compliantProductImageDefinition } from './compliant-product-image/definition'
 import { imageBackgroundRemoverDefinition } from './image-background-remover/definition'
@@ -19,7 +20,7 @@ export type ToolOfflineMode = 'ready' | 'requires-first-download' | 'online-to-p
 export type ToolCapability = 'javascript' | 'web-worker' | 'wasm' | 'webgl' | 'webgpu'
 
 /** Every canonical URL, hreflang, sitemap entry and structured-data @id derives from this origin. */
-export const siteOrigin = 'https://toolsliang.com'
+export const siteOrigin = deployTarget.siteOrigin
 export const supportedLocales: LocaleCode[] = ['zh-tw', 'en']
 /** Root of every large first-party engine, model or font a tool downloads on first use. */
 export const offlineAssetPathPrefix = `${process.env.NUXT_APP_BASE_URL || '/'}assets/offline`

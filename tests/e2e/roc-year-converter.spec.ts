@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Locator, type Page } from '@playwright/test'
+import { openRoute } from './support/hydration'
 import { expectOfflineRequests, guardToolContentBoundary } from './support/tool-content-boundary'
 
 const TOOL_ROUTE = '/zh-tw/tools/roc-year-converter/'
@@ -27,7 +28,7 @@ test.use({ timezoneId: 'Asia/Taipei' })
 
 async function gotoTool(page: Page, route = TOOL_ROUTE) {
   await page.clock.setFixedTime(DEVICE_NOW)
-  const response = await page.goto(route, { waitUntil: 'domcontentloaded' })
+  const response = await openRoute(page, route)
   await page.locator('[data-capability-ready="true"]').waitFor()
   await expect(page.locator('#roc-year-input')).toBeVisible()
   return response

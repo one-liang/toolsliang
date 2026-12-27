@@ -1061,6 +1061,14 @@ details.tool-contract[open] { padding-bottom: var(--card-pad); }
 .offline-page__actions { margin-top: 24px; }
 .offline-page__actions > .ui-button { min-height: 44px; }
 
+.site-message { padding-top: 24px; }
+.site-message .workspace-heading { margin-top: clamp(40px, 12vh, 120px); }
+.site-message__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+.site-message__actions > .ui-button { min-height: 44px; }
+.site-message__language { display: inline-flex; min-height: 44px; align-items: center; color: var(--color-primary-strong); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+.environment-notice { margin: 0; padding: 6px var(--page-gutter); border-bottom: var(--rule) solid var(--fill-ink); background: var(--color-primary); color: var(--color-primary-foreground); font-size: var(--font-size-sm); font-weight: 700; text-align: center; }
+
 @media (min-width: 768px) {
   :root { --page-gutter: 24px; }
   .category-grid { display: block; columns: 2; column-gap: 24px; }

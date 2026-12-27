@@ -5,7 +5,8 @@ import type { LocaleCode } from '@/features/tools/catalog'
 export function useAppLocale() {
   const route = useRoute()
   const pagesDemo = process.env.NUXT_PAGES_DEMO === 'true'
-  const locale = computed<LocaleCode>(() => route.params.locale === 'en' ? 'en' : 'zh-tw')
+  // An address no page matches has no `locale` parameter, but its prefix still says which language to answer in.
+  const locale = computed<LocaleCode>(() => (route.params.locale ?? route.path?.split('/')[1]) === 'en' ? 'en' : 'zh-tw')
   const alternateLocale = computed<LocaleCode>(() => locale.value === 'en' ? 'zh-tw' : 'en')
   const withLocale = (path = '') => `/${locale.value}${path}`
   const alternatePath = computed(() => alternateLocalePath(route.fullPath, alternateLocale.value))

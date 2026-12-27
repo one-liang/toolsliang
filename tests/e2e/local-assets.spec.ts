@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
-import { gotoHydrated, waitForHydration } from './support/hydration'
+import { gotoHydrated, reloadHydrated, waitForHydration } from './support/hydration'
 import { expectOfflineRequests, guardToolContentBoundary } from './support/tool-content-boundary'
 
 const STORAGE_ROUTE = '/zh-tw/storage/'
@@ -77,8 +77,7 @@ test('匯入、更名、刪除與清除都由使用者確認，並在重新載�
   await expect(page.locator('.local-assets__kinds')).toContainText('簽名')
 
   // Reading the device again shows the same assets: they are persisted, not in memory.
-  await page.reload({ waitUntil: 'domcontentloaded' })
-  await waitForHydration(page)
+  await reloadHydrated(page)
   await expect(rows(page)).toHaveCount(2)
 
   const first = rows(page).first()
@@ -86,8 +85,7 @@ test('匯入、更名、刪除與清除都由使用者確認，並在重新載�
   await first.locator('[data-asset-field="name"]').fill('canary-簽名-liang 正式版')
   await first.locator('[data-asset-action="save-name"]').click()
   await expect(page.locator('.local-assets__status')).toContainText('已更名為')
-  await page.reload({ waitUntil: 'domcontentloaded' })
-  await waitForHydration(page)
+  await reloadHydrated(page)
   await expect(rows(page).first().locator('.local-asset__name')).toHaveText('canary-簽名-liang 正式版')
 
   // Deleting asks first, and the question is where the keyboard lands.
@@ -107,8 +105,7 @@ test('匯入、更名、刪除與清除都由使用者確認，並在重新載�
   await expect(rows(page)).toHaveCount(0)
   await expect(page.locator('.local-assets__empty')).toBeVisible()
 
-  await page.reload({ waitUntil: 'domcontentloaded' })
-  await waitForHydration(page)
+  await reloadHydrated(page)
   await expect(page.locator('.local-assets__empty'), '清除後重新載入不得復活').toBeVisible()
 })
 
@@ -156,8 +153,7 @@ test('讀不到的資料仍可辨識與刪除，不影響其他資產', async ({
     })
   }, ['canary-damaged', 'canary-newer', '未來版本資產'])
 
-  await page.reload({ waitUntil: 'domcontentloaded' })
-  await waitForHydration(page)
+  await reloadHydrated(page)
 
   const unreadable = page.locator('.local-assets__unreadable .local-asset')
   await expect(unreadable).toHaveCount(2)
@@ -199,8 +195,7 @@ test('自訂行事曆下架前留在裝置上的資料，仍可辨識並刪除�
     })
   }, ['custom-calendar', SECOND_ASSET_NAME, JSON.stringify({ format: 'toolsliang.custom-calendar', version: 1, entries: [{ title: CALENDAR_ENTRY }] })])
 
-  await page.reload({ waitUntil: 'domcontentloaded' })
-  await waitForHydration(page)
+  await reloadHydrated(page)
 
   await expect(rows(page)).toHaveCount(1)
   await expect(rows(page).first(), '標示工具已下架，使用者才知道為什麼找不到工具').toContainText('自訂行事曆（已下架）')
@@ -211,8 +206,7 @@ test('自訂行事曆下架前留在裝置上的資料，仍可辨識並刪除�
   await expect(page.locator('.local-assets__status')).toContainText('已刪除')
   await expect(page.locator('.local-assets__error')).toHaveCount(0)
 
-  await page.reload({ waitUntil: 'domcontentloaded' })
-  await waitForHydration(page)
+  await reloadHydrated(page)
   await expect(page.locator('.local-assets__empty'), '刪除後重新載入不得復活').toBeVisible()
 })
 
@@ -413,8 +407,7 @@ test('品牌宣傳圖以前保存的框版、Logo 與背景仍可辨識並逐筆
 
   // Settled first, so the reload never cuts off a route prefetch still in flight.
   await page.waitForLoadState('networkidle')
-  await page.reload({ waitUntil: 'domcontentloaded' })
-  await waitForHydration(page)
+  await reloadHydrated(page)
 
   await expect(rows(page)).toHaveCount(3)
   for (const kind of ['框版', 'Logo', '背景']) await expect(page.locator('.local-assets__kinds')).toContainText(kind)
@@ -426,7 +419,6 @@ test('品牌宣傳圖以前保存的框版、Logo 與背景仍可辨識並逐筆
   }
   await expect(page.locator('.local-assets__error')).toHaveCount(0)
 
-  await page.reload({ waitUntil: 'domcontentloaded' })
-  await waitForHydration(page)
+  await reloadHydrated(page)
   await expect(page.locator('.local-assets__empty'), '刪除後重新載入不得復活').toBeVisible()
 })

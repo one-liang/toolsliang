@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 import { dgpa2026DaysOff, dgpa2026DaysOffTotal, dgpa2026MakeupWorkdays } from '../support/dgpa-2026-office-calendar'
-import { waitForHydration } from './support/hydration'
+import { openRoute, waitForHydration } from './support/hydration'
 import { expectOfflineRequests, guardToolContentBoundary } from './support/tool-content-boundary'
 
 const TOOL_ROUTE = '/zh-tw/tools/taiwan-calendar/'
@@ -20,7 +20,7 @@ const TOOL_CONTENT = [
 guardToolContentBoundary(TOOL_CONTENT, NETWORK_BOUNDARY_POLICY)
 
 async function gotoTool(page: Page, route = TOOL_ROUTE) {
-  const response = await page.goto(route, { waitUntil: 'domcontentloaded' })
+  const response = await openRoute(page, route)
   await page.locator('[data-capability-ready="true"]').waitFor()
   await page.locator('[data-calendar-state="ready"]').waitFor()
   return response

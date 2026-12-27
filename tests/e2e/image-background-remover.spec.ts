@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type BrowserContext, type Page, type Request } from '@playwright/test'
 import { backgroundRemoverCanaries } from '../support/image-background-remover-canaries'
-import { gotoHydrated, waitForHydration } from './support/hydration'
+import { gotoHydrated, reloadHydrated } from './support/hydration'
 import { settleTransitions } from './support/motion'
 import { expectOfflineRequests, guardToolContentBoundary } from './support/tool-content-boundary'
 
@@ -260,8 +260,7 @@ test('已準備好的裝置：重新開啟後直接去背，不出現任何下�
   // Every run imports the runtime's loader by its address, answered from the
   // device. What must not happen is fetching the files again to get ready.
   const requests = recordModelRequests(context, request => request.resourceType() === 'fetch')
-  await page.reload({ waitUntil: 'domcontentloaded' })
-  await waitForHydration(page)
+  await reloadHydrated(page)
   await expect(page.locator(MODEL_READY)).toBeVisible()
   await expect(page.locator('[data-tool-offline]')).toHaveAttribute('data-tool-offline', 'prepared')
   await expect(page.locator('[data-tool-offline]')).not.toContainText('下載')
