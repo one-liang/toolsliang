@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { openRoute } from './support/hydration'
 import { guardToolContentBoundary } from './support/tool-content-boundary'
 
 const TOOL_ROUTE = '/zh-tw/tools/ntd-uppercase/'
@@ -36,7 +37,7 @@ const TOOL_CONTENT = [
 guardToolContentBoundary(TOOL_CONTENT, NETWORK_BOUNDARY_POLICY)
 
 async function gotoTool(page: Page, route = TOOL_ROUTE) {
-  const response = await page.goto(route, { waitUntil: 'domcontentloaded' })
+  const response = await openRoute(page, route)
   await page.locator('[data-capability-ready="true"]').waitFor()
   return response
 }

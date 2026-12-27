@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
+import { openRoute } from './support/hydration'
 import { expectOfflineRequests, guardToolContentBoundary } from './support/tool-content-boundary'
 
 const TOOL_ROUTE = '/zh-tw/tools/qr-code-generator/'
@@ -25,7 +26,7 @@ const TOOL_CONTENT = [
 guardToolContentBoundary(TOOL_CONTENT, NETWORK_BOUNDARY_POLICY)
 
 async function gotoTool(page: Page, route = TOOL_ROUTE) {
-  const response = await page.goto(route, { waitUntil: 'domcontentloaded' })
+  const response = await openRoute(page, route)
   await page.locator('[data-capability-ready="true"]').waitFor()
   await page.locator('[data-qr-state]').waitFor()
   return response

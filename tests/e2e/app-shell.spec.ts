@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page, type TestInfo } from '@playwright/test'
-import { gotoHydrated, waitForHydration } from './support/hydration'
+import { gotoHydrated, reloadHydrated } from './support/hydration'
 import { inspectNetworkRequest } from './support/privacy-boundary'
 import { publishedTools } from '../../app/features/tools/catalog'
 
@@ -40,7 +40,9 @@ function dayAfter(date: string) {
 }
 
 /** Page position and size of everything a late-arriving label could displace. */
-function badgeNeighbourGeometry(page: Page) {
+async function badgeNeighbourGeometry(page: Page) {
+  // The sidebar only knows after hydration that nothing is saved, and the hint it then shows pushes the groups below it down.
+  await page.locator('.app-sidebar .sidebar-saved__empty').waitFor()
   return page.evaluate((selectors) => {
     document.documentElement.scrollTop = 0
     return selectors.map((selector) => {
@@ -87,16 +89,6 @@ async function pressFocusForward(page: Page, testInfo: TestInfo) {
   await page.keyboard.press(testInfo.project.name === 'webkit' ? 'Alt+Tab' : 'Tab')
 }
 
-
-async function reloadHydrated(page: Page) {
-  // This tests a persisted preference, not an interrupted navigation: the
-  // sidebar prefetches the payload of every tool route it can see, and a reload
-  // in the middle of those requests cancels them, which the browser reports as
-  // an error even though the next load fetches them again.
-  await page.waitForLoadState('networkidle')
-  await page.reload({ waitUntil: 'domcontentloaded' })
-  await waitForHydration(page)
-}
 
 function readStoredTheme(page: Page) {
   return page.evaluate(key => window.localStorage.getItem(key), THEME_STORAGE_KEY)
@@ -375,6 +367,7 @@ test('NEW 標籤由訪客裝置日期決定，預先產生的頁面跨過效期�
   const tool = toolWithNewWindow()
   const expired = new Date(`${dayAfter(tool.endsAt)}T09:00:00Z`)
   const inside = new Date(`${tool.startsAt}T09:00:00Z`)
+  const toolReady = page.locator('[data-capability-ready="true"]')
 
   // Every tool page is prerendered, so a NEW label baked into the HTML would
   // carry the build machine's date; the console-error check in afterEach is
@@ -384,11 +377,14 @@ test('NEW 標籤由訪客裝置日期決定，預先產生的頁面跨過效期�
 
   await page.clock.setFixedTime(expired)
   await gotoHydrated(page, tool.route)
+  // The tool itself takes up space once it is ready; both measurements include it.
+  await toolReady.waitFor()
   await expect(page.locator('.tool-heading__title-row .ui-badge--new')).toHaveCount(0)
   const toolPageWithoutBadge = await badgeNeighbourGeometry(page)
 
   await page.clock.setFixedTime(inside)
   await gotoHydrated(page, tool.route)
+  await toolReady.waitFor()
   await expect(page.locator('.tool-heading__title-row .ui-badge--new')).toHaveText('NEW')
   // The label lands on a painted page, so its arrival must not move anything.
   expect(await badgeNeighbourGeometry(page), '標籤出現與否不得改變周圍版面').toEqual(toolPageWithoutBadge)

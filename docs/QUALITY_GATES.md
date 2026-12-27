@@ -1,6 +1,6 @@
 # 前端品質閘門
 
-本品質閘門以已發布的「新臺幣國字大寫」工具作為 tracer bullet，從公開 locale route 驗證所有後續工具都必須維持的產品邊界。每個新工具再以自己的 spec 覆蓋該工具特有的流程；工具內容網路邊界的攔截器由 `tests/e2e/support/tool-content-boundary.ts` 共用，各 spec 只需宣告自己流程的 canary 清單。
+本品質閘門以已發布的「新臺幣國字大寫」工具作為 tracer bullet，從公開 locale route 驗證所有後續工具都必須維持的產品邊界。每個新工具再以自己的 spec 覆蓋該工具特有的流程；工具內容網路邊界的攔截器由 `tests/e2e/support/tool-content-boundary.ts` 共用，各 spec 只需宣告自己流程的 canary 清單。測試要從已開啟的頁面前往下一頁或重新載入時，用 `tests/e2e/support/hydration.ts` 的 `openRoute`、`gotoHydrated`、`reloadHydrated`：它們先等目前頁面的預載跑完才離開，否則 WebKit 與 Firefox 會把被取消的預載記成主控台錯誤，回應一慢測試就會誤報。離線流程例外，由 `expectOfflineRequests` 處理。
 
 ## 本機執行
 
